@@ -54,12 +54,14 @@ class PrettyQrView extends LeafRenderObjectWidget {
     final Key? key,
     final PrettyQrDecoration? decoration,
     final ImageErrorWidgetBuilder? errorBuilder,
+    final int minTypeNumber = 1,
     final QrErrorCorrectLevel errorCorrectLevel = .low,
   }) {
     return PrettyQrDataView(
       key: key,
       data: data,
       decoration: decoration,
+      minTypeNumber: minTypeNumber,
       errorCorrectLevel: errorCorrectLevel,
       errorBuilder: errorBuilder,
     );

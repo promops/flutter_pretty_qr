@@ -15,6 +15,13 @@ class PrettyQrDataView extends StatefulWidget {
   @protected
   final String data;
 
+  /// The minimum QR code type number (1-40).
+  ///
+  /// The smallest type number that fits the [data] is used, but not smaller
+  /// than this one.
+  @protected
+  final int minTypeNumber;
+
   /// The QR code error correction level.
   @protected
   final QrErrorCorrectLevel errorCorrectLevel;
@@ -37,8 +44,9 @@ class PrettyQrDataView extends StatefulWidget {
     super.key,
     this.decoration,
     this.errorBuilder,
+    this.minTypeNumber = 1,
     this.errorCorrectLevel = QrErrorCorrectLevel.low,
-  });
+  }) : assert(minTypeNumber >= 1 && minTypeNumber <= 40);
 
   @override
   State<PrettyQrDataView> createState() => _PrettyQrDataViewState();
@@ -67,6 +75,8 @@ class _PrettyQrDataViewState extends State<PrettyQrDataView> {
 
     if (oldWidget.data != widget.data) {
       _prepareQrImage();
+    } else if (oldWidget.minTypeNumber != widget.minTypeNumber) {
+      _prepareQrImage();
     } else if (oldWidget.errorCorrectLevel != widget.errorCorrectLevel) {
       _prepareQrImage();
     }
@@ -80,6 +90,7 @@ class _PrettyQrDataViewState extends State<PrettyQrDataView> {
 
       final qrCode = QrCode(
         payload: QrPayload.fromString(widget.data),
+        minTypeNumber: widget.minTypeNumber,
         errorCorrectLevel: widget.errorCorrectLevel,
       );
 
@@ -101,6 +112,7 @@ class _PrettyQrDataViewState extends State<PrettyQrDataView> {
           stack: stackTrace,
           informationCollector: () => [
             StringProperty('Data', widget.data),
+            IntProperty('Minimum type number', widget.minTypeNumber),
             EnumProperty('Error correction level', widget.errorCorrectLevel),
           ],
         ),
