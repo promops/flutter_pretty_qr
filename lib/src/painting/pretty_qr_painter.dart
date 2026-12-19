@@ -17,7 +17,7 @@ import 'package:pretty_qr_code/src/painting/extensions/pretty_qr_quiet_zone_exte
 ///
 /// To obtain a painter, call [PrettyQrDecoration.createPainter].
 @internal
-class PrettyQrPainter {
+final class PrettyQrPainter {
   /// Callback that is invoked if an asynchronously-loading resource used by the
   /// decoration finishes loading. For example, an image. When this is invoked,
   /// the [paint] method should be called again.
@@ -27,6 +27,10 @@ class PrettyQrPainter {
   /// What decoration to paint.
   @nonVirtual
   final PrettyQrDecoration decoration;
+
+  /// The original QR code matrix.
+  @protected
+  PrettyQrMatrix? _sourceMatrix;
 
   /// The QR code clipped matrix cache.
   @protected
@@ -119,6 +123,11 @@ class PrettyQrPainter {
         decoration.shape.paint(context);
       case .embedded:
         try {
+          if (!identical(_sourceMatrix, context.matrix)) {
+            _sourceMatrix = context.matrix;
+            _clippedMatrix = null;
+          }
+
           _clippedMatrix ??= _prepareMatrix(
             context,
             clippedPath: imageClipPath.shift(imageScaledRect.topLeft),
@@ -185,7 +194,9 @@ class PrettyQrPainter {
   /// Discard any resources being held by the object.
   @mustCallSuper
   void dispose() {
+    _sourceMatrix = null;
     _clippedMatrix = null;
+
     _decorationImagePainter?.dispose();
     _decorationImagePainter = null;
   }
