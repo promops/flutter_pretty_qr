@@ -4,8 +4,6 @@ import 'dart:ui';
 import 'package:meta/meta.dart';
 import 'package:flutter/painting.dart';
 
-import 'package:pretty_qr_code/src/base/pretty_qr_version.dart';
-
 import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
 import 'package:pretty_qr_code/src/rendering/pretty_qr_render_capabilities.dart';
 
@@ -57,15 +55,15 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
     final fillPaint = brush.toPaint(
       canvasBounds,
       textDirection: context.textDirection,
-    )..style = PaintingStyle.fill;
-    fillPaint.strokeCap = StrokeCap.square;
+    )..style = .fill;
+    fillPaint.strokeCap = .square;
 
     if (unifiedFinderPattern) {
       final strokePaint = brush.toPaint(
         canvasBounds,
         textDirection: context.textDirection,
       );
-      strokePaint.style = PaintingStyle.stroke;
+      strokePaint.style = .stroke;
       strokePaint.strokeWidth = moduleDimension / 1.5;
 
       final detectionPatternDot = ContinuousRectangleBorder(
@@ -123,7 +121,7 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
     final modulesPoints = Float32List(matrix.length * 2);
 
     int modulesCount = 0;
-    for (final module in context.matrix) {
+    for (final module in matrix) {
       if (!module.isDark) continue;
       if (unifiedFinderPattern && module.isFinderPattern) continue;
 
@@ -156,7 +154,7 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
   @protected
   bool _needsAvoidComplexPaths(PrettyQrPaintingContext context) {
     if (PrettyQrRenderCapabilities.needsAvoidComplexPaths) return true;
-    return context.matrix.version > PrettyQrVersion.version16;
+    return context.matrix.version > .version16;
   }
 
   @override

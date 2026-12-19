@@ -1,5 +1,13 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    - build/**
+
+formatter:
+  page_width: 100
+  trailing_commas: preserve
+
 dart_code_metrics:
   extends:
     - package:dart_code_metrics_presets/all.yaml
@@ -8,7 +16,9 @@ dart_code_metrics:
     # style
     arguments-ordering: false
     avoid-adjacent-strings: false
+    avoid-immediately-invoked-functions: false
     avoid-inferrable-type-arguments: false
+    avoid-nested-shorthands: true
     avoid-returning-cascades: false
     avoid-similar-names:
       exclude:
@@ -24,7 +34,7 @@ dart_code_metrics:
     prefer-boolean-prefixes: false
     prefer-correct-callback-field-name: false
     prefer-correct-identifier-length:
-        exceptions: ['i', 'x', 'y', 'a', 'b', 't']
+        exceptions: ['i', 'x', 'y', 'a', 'b', 't', 'it']
         min-identifier-length: 3
         max-identifier-length: 40
     prefer-extracting-function-callbacks:
@@ -32,6 +42,7 @@ dart_code_metrics:
     prefer-named-parameters:
       max-number: 3
     prefer-returning-conditional-expressions: false
+    prefer-returning-shorthands: true
     prefer-single-declaration-per-file: false
     unnecessary-trailing-comma: false
 
@@ -77,19 +88,22 @@ dart_code_metrics:
     prefer-overriding-parent-equality:
       exclude:
         - test/**
+    prefer-random-secure:
+      exclude:
+        - test/**
 
     # needs new dart features
-    prefer-for-in: false
-    avoid-unnecessary-return: false
     prefer-class-destructuring: false
     avoid-unsafe-collection-methods: false
-    prefer-abstract-final-static-class: false
+    prefer-private-named-parameters: false # 3.12
+
+    prefer-shorthands-with-enums: false
+    prefer-shorthands-with-constructors: false
+    prefer-shorthands-with-static-fields: false
 
   # warning (pubspec)
   pubspec-rules:
+    dependencies-ordering: false
     prefer-caret-version-syntax: false
     prefer-publish-to-none: false
-
-formatter:
-  page_width: 100
-  trailing_commas: preserve
+    pubspec-ordering: false

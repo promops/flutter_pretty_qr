@@ -54,7 +54,7 @@ class PrettyQrView extends LeafRenderObjectWidget {
     final Key? key,
     final PrettyQrDecoration? decoration,
     final ImageErrorWidgetBuilder? errorBuilder,
-    final QrErrorCorrectLevel errorCorrectLevel = QrErrorCorrectLevel.low,
+    final QrErrorCorrectLevel errorCorrectLevel = .low,
   }) {
     return PrettyQrDataView(
       key: key,
@@ -79,7 +79,6 @@ class PrettyQrView extends LeafRenderObjectWidget {
     final BuildContext context,
     final PrettyQrRenderView renderObject,
   ) {
-    // ignore: avoid-mutating-parameters, updates the current render object.
     renderObject
       ..qrImage = qrImage
       ..configuration = createLocalImageConfiguration(context)

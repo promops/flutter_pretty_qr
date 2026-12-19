@@ -122,7 +122,8 @@ enum PrettyQrVersion {
   version39(39, alignmentPatternsPlacement: {6, 26, 54, 82, 110, 138, 166}),
 
   /// The QR Code version 40 (177x177 modules).
-  version40(40, alignmentPatternsPlacement: {6, 30, 58, 86, 114, 142, 170});
+  version40(40, alignmentPatternsPlacement: {6, 30, 58, 86, 114, 142, 170})
+  ;
 
   /// The raw value of the [PrettyQrVersion].
   final int value;

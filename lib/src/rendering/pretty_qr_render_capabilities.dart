@@ -12,7 +12,7 @@ import 'package:pretty_qr_code/src/rendering/capabilities/pretty_qr_capabilities
 /// To enable experiments related to rendering QR codes, edit the desired flags.
 /// {@endtemplate}
 @sealed
-abstract class PrettyQrRenderCapabilities {
+abstract final class PrettyQrRenderCapabilities {
   /// Whether QR code render object repaints separately from its parent.
   ///
   /// Defaults to `true`.

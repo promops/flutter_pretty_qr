@@ -9,7 +9,7 @@ extension PrettyQrModuleExtension on PrettyQrModule {
   @pragma('vm:prefer-inline')
   Rect toRect(
     final double dimension, [
-    final Offset offset = Offset.zero,
+    final Offset offset = .zero,
   ]) {
     return Rect.fromLTWH(
       offset.dx + dimension * x,

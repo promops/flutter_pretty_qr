@@ -1,5 +1,5 @@
 /// Flutter widgets that makes it easy to render QR codes.
-library pretty_qr_code;
+library;
 
 export 'package:qr/qr.dart';
 

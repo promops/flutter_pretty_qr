@@ -124,9 +124,9 @@ class PrettyQrCustomShape extends PrettyQrShape {
     final matrix = PrettyQrMatrix.masked(
       context.matrix,
       excludeComponents: {
-        if (hasFinderPattern) PrettyQrComponentType.finderPattern,
-        if (hasTimingPatterns) PrettyQrComponentType.timingPattern,
-        if (hasAlignmentPatterns) PrettyQrComponentType.alignmentPattern,
+        if (hasFinderPattern) .finderPattern,
+        if (hasTimingPatterns) .timingPattern,
+        if (hasAlignmentPatterns) .alignmentPattern,
       },
     );
     shape.paint(context.copyWith(matrix: matrix));
@@ -138,7 +138,7 @@ class PrettyQrCustomShape extends PrettyQrShape {
             context.matrix,
             excludeComponents: {
               for (final type in PrettyQrComponentType.values)
-                if (type != PrettyQrComponentType.finderPattern) type,
+                if (type != .finderPattern) type,
             },
           ),
         ),
@@ -152,7 +152,7 @@ class PrettyQrCustomShape extends PrettyQrShape {
             context.matrix,
             excludeComponents: {
               for (final type in PrettyQrComponentType.values)
-                if (type != PrettyQrComponentType.timingPattern) type,
+                if (type != .timingPattern) type,
             },
           ),
         ),
@@ -166,7 +166,7 @@ class PrettyQrCustomShape extends PrettyQrShape {
             context.matrix,
             excludeComponents: {
               for (final type in PrettyQrComponentType.values)
-                if (type != PrettyQrComponentType.alignmentPattern) type,
+                if (type != .alignmentPattern) type,
             },
           ),
         ),

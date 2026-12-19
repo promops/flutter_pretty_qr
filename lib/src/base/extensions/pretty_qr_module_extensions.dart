@@ -15,48 +15,34 @@ extension PrettyQrModuleExtension on Point<int> {
   ) {
     // belongs to finder pattern
     final finderPattern = PrettyQrFinderPattern.of(version);
-    if (finderPattern.containsPoint(this)) {
-      return PrettyQrComponentType.finderPattern;
-    }
+    if (finderPattern.containsPoint(this)) return .finderPattern;
 
     // belongs to alignment patterns
     final alignmentPatterns = PrettyQrAlignmentPattern.valuesOf(version);
     for (final pattern in alignmentPatterns) {
-      if (pattern.containsPoint(this)) {
-        return PrettyQrComponentType.alignmentPattern;
-      }
+      if (pattern.containsPoint(this)) return .alignmentPattern;
     }
 
     // belongs to timing patterns
     final verticalTimingPattern = PrettyQrTimingPattern.verticalOf(version);
-    if (verticalTimingPattern.containsPoint(this)) {
-      return PrettyQrComponentType.timingPattern;
-    }
+    if (verticalTimingPattern.containsPoint(this)) return .timingPattern;
 
     final horizontalTimingPattern = PrettyQrTimingPattern.horizontalOf(version);
-    if (horizontalTimingPattern.containsPoint(this)) {
-      return PrettyQrComponentType.timingPattern;
-    }
+    if (horizontalTimingPattern.containsPoint(this)) return .timingPattern;
 
     // belongs to separator pattern
     final separatorPattern = PrettyQrSeparatorPattern.of(version);
-    if (separatorPattern.containsPoint(this)) {
-      return PrettyQrComponentType.separatorPattern;
-    }
+    if (separatorPattern.containsPoint(this)) return .separatorPattern;
 
     // belongs to version region
     final versionInformation = PrettyQrVersionInformation.of(version);
-    if (versionInformation.containsPoint(this)) {
-      return PrettyQrComponentType.versionInformation;
-    }
+    if (versionInformation.containsPoint(this)) return .versionInformation;
 
     // belongs to format region
     final formatInformation = PrettyQrFormatInformation.of(version);
-    if (formatInformation.containsPoint(this)) {
-      return PrettyQrComponentType.formatInformation;
-    }
+    if (formatInformation.containsPoint(this)) return .formatInformation;
 
     // otherwise belongs to encoding region
-    return PrettyQrComponentType.encodingRegion;
+    return .encodingRegion;
   }
 }

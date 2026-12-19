@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:meta/meta.dart';
 import 'package:flutter/painting.dart';
 
-import 'package:pretty_qr_code/src/base/pretty_qr_version.dart';
 import 'package:pretty_qr_code/src/base/pretty_qr_neighbour_direction.dart';
 import 'package:pretty_qr_code/src/base/extensions/pretty_qr_neighbour_direction_extensions.dart';
 
@@ -72,7 +71,7 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
   @protected
   bool _needsAvoidComplexPaths(PrettyQrPaintingContext context) {
     if (PrettyQrRenderCapabilities.needsAvoidComplexPaths) return true;
-    return context.matrix.version > PrettyQrVersion.version16;
+    return context.matrix.version > .version16;
   }
 
   @protected
@@ -91,10 +90,10 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
 
     return RRect.fromRectAndCorners(
       moduleRect,
-      topLeft: neighbours.atTopOrLeft ? Radius.zero : cornersRadius,
-      topRight: neighbours.atTopOrRight ? Radius.zero : cornersRadius,
-      bottomLeft: neighbours.atBottomOrLeft ? Radius.zero : cornersRadius,
-      bottomRight: neighbours.atBottomOrRight ? Radius.zero : cornersRadius,
+      topLeft: neighbours.atTopOrLeft ? .zero : cornersRadius,
+      topRight: neighbours.atTopOrRight ? .zero : cornersRadius,
+      bottomLeft: neighbours.atBottomOrLeft ? .zero : cornersRadius,
+      bottomRight: neighbours.atBottomOrRight ? .zero : cornersRadius,
     );
   }
 

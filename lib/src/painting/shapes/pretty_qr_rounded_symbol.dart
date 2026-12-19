@@ -1,8 +1,6 @@
 import 'package:meta/meta.dart';
 import 'package:flutter/painting.dart';
 
-import 'package:pretty_qr_code/src/base/pretty_qr_version.dart';
-
 import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
 import 'package:pretty_qr_code/src/rendering/pretty_qr_render_capabilities.dart';
 
@@ -72,7 +70,7 @@ class PrettyQrRoundedSymbol extends PrettyQrShape {
   @protected
   bool _needsAvoidComplexPaths(PrettyQrPaintingContext context) {
     if (PrettyQrRenderCapabilities.needsAvoidComplexPaths) return true;
-    return context.matrix.version > PrettyQrVersion.version16;
+    return context.matrix.version > .version16;
   }
 
   @override

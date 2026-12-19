@@ -194,8 +194,8 @@ class PrettyQrMatrix extends Iterable<PrettyQrModule> {
     if (other.version != version) return false;
     if (other.modules.length != modules.length) return false;
 
-    for (int index = 0; index < modules.length; ++index) {
-      if (other.modules[index] != modules[index]) return false;
+    for (final (index, module) in modules.indexed) {
+      if (other.modules.elementAtOrNull(index) != module) return false;
     }
 
     return true;

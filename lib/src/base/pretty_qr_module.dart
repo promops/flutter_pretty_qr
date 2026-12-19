@@ -36,43 +36,43 @@ class PrettyQrModule extends Point<int> {
   /// {@macro pretty_qr_code.base.PrettyQrFinderPattern}
   @pragma('vm:prefer-inline')
   bool get isFinderPattern {
-    return type == PrettyQrComponentType.finderPattern;
+    return type == .finderPattern;
   }
 
   /// {@macro pretty_qr_code.base.PrettyQrAlignmentPattern}
   @pragma('vm:prefer-inline')
   bool get isAlignmentPattern {
-    return type == PrettyQrComponentType.alignmentPattern;
+    return type == .alignmentPattern;
   }
 
   /// {@macro pretty_qr_code.base.PrettyQrTimingPattern}
   @pragma('vm:prefer-inline')
   bool get isTimingPattern {
-    return type == PrettyQrComponentType.timingPattern;
+    return type == .timingPattern;
   }
 
   /// {@macro pretty_qr_code.base.PrettyQrSeparatorPattern}
   @pragma('vm:prefer-inline')
   bool get isSeparatorPattern {
-    return type == PrettyQrComponentType.separatorPattern;
+    return type == .separatorPattern;
   }
 
   /// {@macro pretty_qr_code.base.PrettyQrVersionInformation}
   @pragma('vm:prefer-inline')
   bool get isVersionInformation {
-    return type == PrettyQrComponentType.versionInformation;
+    return type == .versionInformation;
   }
 
   /// {@macro pretty_qr_code.base.PrettyQrFormatInformation}
   @pragma('vm:prefer-inline')
   bool get isFormatInformation {
-    return type == PrettyQrComponentType.formatInformation;
+    return type == .formatInformation;
   }
 
   /// {@macro pretty_qr_code.base.PrettyQrEncodingRegion}
   @pragma('vm:prefer-inline')
   bool get isEncodingRegion {
-    return type == PrettyQrComponentType.encodingRegion;
+    return type == .encodingRegion;
   }
 
   /// Returns a blank copy of this [PrettyQrModule].

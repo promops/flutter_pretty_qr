@@ -27,7 +27,7 @@ extension PrettyQrImageExtension on QrImage {
   Future<ui.Image> toImage({
     required final int size,
     final PrettyQrDecoration decoration = const PrettyQrDecoration(),
-    final ImageConfiguration configuration = ImageConfiguration.empty,
+    final ImageConfiguration configuration = .empty,
   }) {
     PrettyQrDecoration safeDecoration = decoration;
     if (decoration.image != null && !_isNestedImagesSupported) {

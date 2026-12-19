@@ -73,7 +73,7 @@ class PrettyQrPainter {
       return;
     }
 
-    if (image.position == PrettyQrDecorationImagePosition.foreground) {
+    if (image.position == .foreground) {
       decoration.shape.paint(context);
     }
 
@@ -114,12 +114,11 @@ class PrettyQrPainter {
     );
 
     switch (image.position) {
-      case PrettyQrDecorationImagePosition.foreground:
+      case .foreground:
         break; // the QR code is already drawn
-      case PrettyQrDecorationImagePosition.background:
+      case .background:
         decoration.shape.paint(context);
-        return;
-      case PrettyQrDecorationImagePosition.embedded:
+      case .embedded:
         try {
           _clippedMatrix ??= _prepareMatrix(
             context,

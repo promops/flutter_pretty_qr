@@ -152,8 +152,8 @@ class _PrettyQrErrorWidget extends StatelessWidget {
                 child: FittedBox(
                   child: Text(
                     error.toString(),
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.ltr,
+                    textAlign: .center,
+                    textDirection: .ltr,
                     style: const TextStyle(shadows: [Shadow(blurRadius: 1.0)]),
                   ),
                 ),
