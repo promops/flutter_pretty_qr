@@ -1,6 +1,5 @@
-// ignore_for_file: deprecated_member_use, migrate to new Color API after Flutter version update.
-
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:meta/meta.dart';
 import 'package:flutter/widgets.dart';
@@ -43,7 +42,7 @@ class _TestBrushPainter extends CustomPainter {
 
 void main() {
   // The random color to tests.
-  final testColor = Color(Random().nextDouble() * 0xFFFFFF ~/ 1).withOpacity(1);
+  final testColor = Color(Random().nextInt(0x1000000)).withValues(alpha: 1);
 
   group('PrettyQrBrush.transparent', () {
     test(
@@ -53,7 +52,7 @@ void main() {
         const brush = PrettyQrBrush.transparent;
 
         // assert
-        expect(brush.value, equals(0x00000000));
+        expect(brush.toARGB32(), equals(0x00000000));
         expect(brush, isA<PrettyQrSolidBrush>());
       },
     );
@@ -70,8 +69,38 @@ void main() {
         final brush = PrettyQrBrush.from(source);
 
         // assert
-        expect(brush.value, equals(source.value));
+        expect(brush.toARGB32(), equals(source.toARGB32()));
         expect(brush, isA<PrettyQrSolidBrush>());
+      },
+    );
+
+    test(
+      'preserves color components and color space when source is Color',
+      () {
+        // arrange
+        const source = Color.from(
+          alpha: 0.5,
+          red: 0.3,
+          green: 0.6,
+          blue: 0.9,
+          colorSpace: .displayP3,
+        );
+
+        // act
+        final brush = PrettyQrBrush.from(source);
+
+        // assert
+        expect(brush, isA<PrettyQrSolidBrush>());
+        expect(
+          [
+            brush.a,
+            brush.r,
+            brush.g,
+            brush.b,
+          ],
+          equals([0.5, 0.3, 0.6, 0.9]),
+        );
+        expect(brush.colorSpace, equals(ColorSpace.displayP3));
       },
     );
 
@@ -92,13 +121,58 @@ void main() {
 
   group('PrettyQrBrush.lerp', () {
     test(
+      'returns correct value when lerps from color to color',
+      () {
+        // arrange
+        final instance1 = PrettyQrBrush.from(
+          const Color.from(
+            alpha: 1,
+            red: 1,
+            green: 1,
+            blue: 1,
+            colorSpace: .displayP3,
+          ),
+        );
+        const instance2 = Color.from(
+          alpha: 1,
+          red: 0,
+          green: 0,
+          blue: 0,
+          colorSpace: .displayP3,
+        );
+
+        // act
+        final lerpedBrush = PrettyQrBrush.lerp(instance1, instance2, 0.5);
+
+        // assert
+        expect(
+          lerpedBrush,
+          equals(
+            PrettyQrSolidBrush.from(
+              const Color.from(
+                alpha: 1,
+                red: 0.5,
+                green: 0.5,
+                blue: 0.5,
+                colorSpace: .displayP3,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    test(
       'returns correct value when lerps from color to gradient',
       () {
         // arrange
         const instance1 = PrettyQrSolidBrush(0xFFFFFFFF);
         const instance2 = PrettyQrGradientBrush(
           gradient: LinearGradient(
-            colors: [Color(0xFF000000), Color(0xFF7F7F7F)],
+            colors: [
+              Color(0xFF000000),
+              Color.from(alpha: 1, red: 0.5, green: 0.5, blue: 0.5),
+            ],
           ),
         );
 
@@ -111,7 +185,10 @@ void main() {
           equals(
             const PrettyQrGradientBrush(
               gradient: LinearGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
+                colors: [
+                  Color.from(alpha: 1, red: 0.5, green: 0.5, blue: 0.5),
+                  Color.from(alpha: 1, red: 0.75, green: 0.75, blue: 0.75),
+                ],
               ),
             ),
           ),
@@ -125,7 +202,10 @@ void main() {
         // arrange
         const instance1 = PrettyQrGradientBrush(
           gradient: LinearGradient(
-            colors: [Color(0xFF000000), Color(0xFF7F7F7F)],
+            colors: [
+              Color(0xFF000000),
+              Color.from(alpha: 1, red: 0.5, green: 0.5, blue: 0.5),
+            ],
           ),
         );
         const instance2 = PrettyQrSolidBrush(0xFFFFFFFF);
@@ -139,7 +219,10 @@ void main() {
           equals(
             const PrettyQrGradientBrush(
               gradient: LinearGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
+                colors: [
+                  Color.from(alpha: 1, red: 0.5, green: 0.5, blue: 0.5),
+                  Color.from(alpha: 1, red: 0.75, green: 0.75, blue: 0.75),
+                ],
               ),
             ),
           ),
@@ -153,12 +236,15 @@ void main() {
         // arrange
         const instance1 = PrettyQrGradientBrush(
           gradient: LinearGradient(
-            colors: [Color(0xFF000000), Color(0xFF7F7F7F)],
+            colors: [
+              Color(0xFF000000),
+              Color.from(alpha: 1, red: 0.5, green: 0.5, blue: 0.5),
+            ],
           ),
         );
         const instance2 = PrettyQrGradientBrush(
           gradient: LinearGradient(
-            colors: [Color(0xFF7F7F7F), Color(0xFF000000)],
+            colors: [Color(0xFFFFFFFF), Color(0xFF000000)],
           ),
         );
 
@@ -172,7 +258,10 @@ void main() {
             const PrettyQrGradientBrush(
               gradient: LinearGradient(
                 stops: [0, 1],
-                colors: [Color(0xFF3F3F3F), Color(0xFF3F3F3F)],
+                colors: [
+                  Color.from(alpha: 1, red: 0.5, green: 0.5, blue: 0.5),
+                  Color.from(alpha: 1, red: 0.25, green: 0.25, blue: 0.25),
+                ],
               ),
             ),
           ),
@@ -246,7 +335,7 @@ void main() {
       'should be equal when instance is the same',
       () {
         // arrange
-        final instance = PrettyQrSolidBrush(testColor.value);
+        final instance = PrettyQrSolidBrush(testColor.toARGB32());
 
         // assert
         expect(instance == instance, isTrue);
@@ -257,8 +346,8 @@ void main() {
       'should be equal when instances are different',
       () {
         // arrange
-        final instance1 = PrettyQrSolidBrush(testColor.value);
-        final instance2 = PrettyQrSolidBrush(testColor.value);
+        final instance1 = PrettyQrSolidBrush(testColor.toARGB32());
+        final instance2 = PrettyQrSolidBrush(testColor.toARGB32());
 
         // assert
         expect(instance1 == instance2, isTrue);
@@ -269,8 +358,8 @@ void main() {
       'should not be equal when runtime types are different',
       () {
         // arrange
-        final instance1 = PrettyQrSolidBrush(testColor.value);
-        final instance2 = _NotAPrettyQrSolidBrush(testColor.value);
+        final instance1 = PrettyQrSolidBrush(testColor.toARGB32());
+        final instance2 = _NotAPrettyQrSolidBrush(testColor.toARGB32());
 
         // assert
         expect(instance1 == instance2, isFalse);
@@ -281,8 +370,8 @@ void main() {
       'should not be equal when colors are different',
       () {
         // arrange
-        final instance1 = PrettyQrSolidBrush(testColor.value);
-        final instance2 = PrettyQrSolidBrush(testColor.withOpacity(0.5).value);
+        final instance1 = PrettyQrSolidBrush(testColor.toARGB32());
+        final instance2 = PrettyQrSolidBrush(testColor.withValues(alpha: 0.5).toARGB32());
 
         // assert
         expect(instance1 == instance2, isFalse);
@@ -293,8 +382,8 @@ void main() {
       'should have same hashCode when values are equal',
       () {
         // arrange
-        final instance1 = PrettyQrSolidBrush(testColor.value);
-        final instance2 = PrettyQrSolidBrush(testColor.value);
+        final instance1 = PrettyQrSolidBrush(testColor.toARGB32());
+        final instance2 = PrettyQrSolidBrush(testColor.toARGB32());
 
         // assert
         expect(instance1.hashCode, equals(instance2.hashCode));
@@ -306,16 +395,16 @@ void main() {
         'returns correct Paint object',
         () {
           // arrange
-          final brush = PrettyQrSolidBrush(testColor.value);
+          final brush = PrettyQrSolidBrush(testColor.toARGB32());
 
           // act
           final paint = brush.toPaint(
-            Rect.zero,
+            .zero,
             textDirection: null,
           );
 
           // assert
-          expect(paint.color, equals(testColor));
+          expect(paint.color, isSameColorAs(testColor));
           expect(paint.isAntiAlias, isTrue);
           expect(paint.style, equals(PaintingStyle.fill));
         },
@@ -427,6 +516,7 @@ void main() {
           );
 
           // assert
+          // ignore: deprecated_member_use, backward compatibility.
           expect(brush.value, equals(0x00000000));
         },
       );
@@ -438,7 +528,61 @@ void main() {
           final brush = PrettyQrGradientBrush(gradient: testGradient);
 
           // assert
-          expect(brush.value, equals(testColor.value));
+          // ignore: deprecated_member_use, backward compatibility.
+          expect(brush.value, equals(testColor.toARGB32()));
+        },
+      );
+    });
+
+    group('color components', () {
+      test(
+        'return transparent when gradient colors is empty',
+        () {
+          // arrange
+          const brush = PrettyQrGradientBrush(
+            gradient: LinearGradient(colors: []),
+          );
+
+          // assert
+          expect(brush.toARGB32(), equals(0x00000000));
+          expect(brush.colorSpace, equals(ColorSpace.sRGB));
+        },
+      );
+
+      test(
+        'return first color from gradient when colors is not empty',
+        () {
+          // arrange
+          const brush = PrettyQrGradientBrush(
+            gradient: LinearGradient(
+              colors: [
+                Color.from(
+                  alpha: 0.5,
+                  red: 0.3,
+                  green: 0.6,
+                  blue: 0.9,
+                  colorSpace: .displayP3,
+                ),
+                Color(0xFF000000),
+              ],
+            ),
+          );
+
+          // assert
+          expect(
+            [
+              brush.a,
+              brush.r,
+              brush.g,
+              brush.b,
+            ],
+            equals([0.5, 0.3, 0.6, 0.9]),
+          );
+          expect(brush.colorSpace, equals(ColorSpace.displayP3));
+          expect(
+            brush.toARGB32(),
+            equals(brush.gradient.colors.firstOrNull?.toARGB32()),
+          );
         },
       );
     });
@@ -457,7 +601,7 @@ void main() {
           // act
           final paint = brush.toPaint(
             rect,
-            textDirection: TextDirection.rtl,
+            textDirection: .rtl,
           );
 
           // assert

@@ -25,13 +25,10 @@ void main() {
           final lerpedColor = gradient.lerpToColor(color, 0.5);
 
           // assert
+          expect(lerpedColor, isA<LinearGradient>());
           expect(
-            lerpedColor,
-            equals(
-              const LinearGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
-              ),
-            ),
+            lerpedColor.colors.map((it) => it.toARGB32()),
+            equals([0xFF808080, 0xFFBFBFBF]),
           );
         },
       );
@@ -49,13 +46,10 @@ void main() {
           final lerpedColor = gradient.lerpToColor(color, 0.5);
 
           // assert
+          expect(lerpedColor, isA<RadialGradient>());
           expect(
-            lerpedColor,
-            equals(
-              const RadialGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
-              ),
-            ),
+            lerpedColor.colors.map((it) => it.toARGB32()),
+            equals([0xFF808080, 0xFFBFBFBF]),
           );
         },
       );
@@ -73,13 +67,10 @@ void main() {
           final lerpedColor = gradient.lerpToColor(color, 0.5);
 
           // assert
+          expect(lerpedColor, isA<SweepGradient>());
           expect(
-            lerpedColor,
-            equals(
-              const SweepGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
-              ),
-            ),
+            lerpedColor.colors.map((it) => it.toARGB32()),
+            equals([0xFF808080, 0xFFBFBFBF]),
           );
         },
       );
@@ -140,13 +131,10 @@ void main() {
           final lerpedColor = color.lerpToGradient(gradient, 0.5);
 
           // assert
+          expect(lerpedColor, isA<LinearGradient>());
           expect(
-            lerpedColor,
-            equals(
-              const LinearGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
-              ),
-            ),
+            lerpedColor.colors.map((value) => value.toARGB32()),
+            equals([0xFF808080, 0xFFBFBFBF]),
           );
         },
       );
@@ -164,13 +152,10 @@ void main() {
           final lerpedColor = color.lerpToGradient(gradient, 0.5);
 
           // assert
+          expect(lerpedColor, isA<RadialGradient>());
           expect(
-            lerpedColor,
-            equals(
-              const RadialGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
-              ),
-            ),
+            lerpedColor.colors.map((it) => it.toARGB32()),
+            equals([0xFF808080, 0xFFBFBFBF]),
           );
         },
       );
@@ -188,13 +173,10 @@ void main() {
           final lerpedColor = color.lerpToGradient(gradient, 0.5);
 
           // assert
+          expect(lerpedColor, isA<SweepGradient>());
           expect(
-            lerpedColor,
-            equals(
-              const SweepGradient(
-                colors: [Color(0xFF7F7F7F), Color(0xFFBFBFBF)],
-              ),
-            ),
+            lerpedColor.colors.map((it) => it.toARGB32()),
+            equals([0xFF808080, 0xFFBFBFBF]),
           );
         },
       );
