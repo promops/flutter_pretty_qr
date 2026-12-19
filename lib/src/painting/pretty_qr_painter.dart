@@ -65,9 +65,10 @@ final class PrettyQrPainter {
     }
 
     final quietZone = decoration.quietZone.resolveWidth(context);
+    final quietZoneScale = quietZone > 0 ? 1 - quietZone * 2 / context.boundsDimension : 1.0;
     if (quietZone > 0) {
       context.canvas.translate(quietZone, quietZone);
-      context.canvas.scale(1 - quietZone * 2 / context.boundsDimension);
+      context.canvas.scale(quietZoneScale);
     }
 
     final image = decoration.image;
@@ -113,7 +114,7 @@ final class PrettyQrPainter {
       context.canvas,
       imageDeflatedRect,
       imageClipPath.transform(imageClipTransform.storage),
-      configuration.copyWith(size: imageDeflatedRect.size),
+      configuration.copyWith(size: imageDeflatedRect.size * quietZoneScale),
     );
 
     switch (image.position) {
