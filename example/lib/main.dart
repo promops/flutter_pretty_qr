@@ -13,9 +13,7 @@ void main() {
 }
 
 class PrettyQrExampleApp extends StatelessWidget {
-  const PrettyQrExampleApp({
-    super.key,
-  });
+  const PrettyQrExampleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +21,7 @@ class PrettyQrExampleApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.black,
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.black),
       ),
       home: const PrettyQrHomePage(),
     );
@@ -33,9 +29,7 @@ class PrettyQrExampleApp extends StatelessWidget {
 }
 
 class PrettyQrHomePage extends StatefulWidget {
-  const PrettyQrHomePage({
-    super.key,
-  });
+  const PrettyQrHomePage({super.key});
 
   @override
   State<PrettyQrHomePage> createState() => _PrettyQrHomePageState();
@@ -75,16 +69,11 @@ class _PrettyQrHomePageState extends State<PrettyQrHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: const Text('Pretty QR Code'),
-      ),
+      appBar: AppBar(centerTitle: true, title: const Text('Pretty QR Code')),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: 1024,
-          ),
+          constraints: const BoxConstraints(maxWidth: 1024),
           child: LayoutBuilder(
             builder: (context, constraints) {
               final safePadding = MediaQuery.of(context).padding;
@@ -113,10 +102,7 @@ class _PrettyQrHomePageState extends State<PrettyQrHomePage> {
                       children: [
                         if (constraints.maxWidth < 720)
                           Padding(
-                            padding: safePadding.copyWith(
-                              top: 0,
-                              bottom: 0,
-                            ),
+                            padding: safePadding.copyWith(top: 0, bottom: 0),
                             child: _PrettyQrAnimatedView(
                               qrImage: qrImage,
                               decoration: decoration,
@@ -181,9 +167,7 @@ class _PrettyQrAnimatedViewState extends State<_PrettyQrAnimatedView> {
   }
 
   @override
-  void didUpdateWidget(
-    covariant _PrettyQrAnimatedView oldWidget,
-  ) {
+  void didUpdateWidget(covariant _PrettyQrAnimatedView oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (widget.decoration != oldWidget.decoration) {
@@ -201,14 +185,9 @@ class _PrettyQrAnimatedViewState extends State<_PrettyQrAnimatedView> {
           end: widget.decoration,
         ),
         curve: Curves.ease,
-        duration: const Duration(
-          milliseconds: 240,
-        ),
+        duration: const Duration(milliseconds: 240),
         builder: (context, decoration, child) {
-          return PrettyQrView(
-            qrImage: widget.qrImage,
-            decoration: decoration,
-          );
+          return PrettyQrView(qrImage: widget.qrImage, decoration: decoration);
         },
       ),
     );
@@ -260,9 +239,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
   void initState() {
     super.initState();
 
-    imageSizeEditingController = TextEditingController(
-      text: ' 512w',
-    );
+    imageSizeEditingController = TextEditingController(text: ' 512w');
   }
 
   @protected
@@ -324,9 +301,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
           builder: (context, constraints) {
             return PopupMenuButton(
               onSelected: changeShape,
-              constraints: BoxConstraints(
-                minWidth: constraints.maxWidth,
-              ),
+              constraints: BoxConstraints(minWidth: constraints.maxWidth),
               initialValue: widget.decoration.shape.runtimeType,
               itemBuilder: (context) {
                 return [
@@ -383,21 +358,13 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
             builder: (context, constraints) {
               return PopupMenuButton(
                 onSelected: toggleColor,
-                constraints: BoxConstraints(
-                  minWidth: constraints.maxWidth,
-                ),
+                constraints: BoxConstraints(minWidth: constraints.maxWidth),
                 initialValue:
                     brush == _PrettyQrSettings.kDefaultQrDecorationBrush,
                 itemBuilder: (context) {
                   return [
-                    const PopupMenuItem(
-                      value: true,
-                      child: Text('Color'),
-                    ),
-                    const PopupMenuItem(
-                      value: false,
-                      child: Text('Gradient'),
-                    ),
+                    const PopupMenuItem(value: true, child: Text('Color')),
+                    const PopupMenuItem(value: false, child: Text('Gradient')),
                   ];
                 },
                 child: ListTile(
@@ -483,18 +450,9 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
                   },
                   itemBuilder: (context) {
                     return [
-                      const PopupMenuItem(
-                        value: 256,
-                        child: Text('256w'),
-                      ),
-                      const PopupMenuItem(
-                        value: 512,
-                        child: Text('512w'),
-                      ),
-                      const PopupMenuItem(
-                        value: 1024,
-                        child: Text('1024w'),
-                      ),
+                      const PopupMenuItem(value: 256, child: Text('256w')),
+                      const PopupMenuItem(value: 512, child: Text('512w')),
+                      const PopupMenuItem(value: 1024, child: Text('1024w')),
                     ];
                   },
                   child: SizedBox(
@@ -528,25 +486,23 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
   }
 
   @protected
-  void changeShape(
-    final Type type,
-  ) {
+  void changeShape(final Type type) {
     var shape = widget.decoration.shape;
     switch (type) {
-      case PrettyQrDotsSymbol:
+      case const (PrettyQrDotsSymbol):
         shape = PrettyQrDotsSymbol(color: brush);
         break;
-      case PrettyQrSmoothSymbol:
+      case const (PrettyQrSmoothSymbol):
         shape = PrettyQrSmoothSymbol(color: brush);
         break;
-      case PrettyQrSquaresSymbol:
+      case const (PrettyQrSquaresSymbol):
         shape = PrettyQrSquaresSymbol(
           color: brush,
           density: 0.86,
           rounding: 0.5,
         );
         break;
-      case PrettyQrCustomShape:
+      case const (PrettyQrCustomShape):
         shape = randomShape();
         break;
       default:
@@ -562,19 +518,13 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Colors.teal[200]!,
-                Colors.blue[200]!,
-                Colors.red[200]!,
-              ],
+              colors: [Colors.teal[200]!, Colors.blue[200]!, Colors.red[200]!],
             ),
           );
 
     var shape = widget.decoration.shape;
     if (shape is PrettyQrDotsSymbol) {
-      shape = PrettyQrDotsSymbol(
-        color: brush,
-      );
+      shape = PrettyQrDotsSymbol(color: brush);
     } else if (shape is PrettyQrSmoothSymbol) {
       shape = PrettyQrSmoothSymbol(
         color: brush,
@@ -597,7 +547,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
       widget.decoration.copyWith(
         quietZone: widget.decoration.quietZone != PrettyQrQuietZone.zero
             ? PrettyQrQuietZone.zero
-            : PrettyQrQuietZone.standart,
+            : PrettyQrQuietZone.standard,
       ),
     );
   }
@@ -638,18 +588,18 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
     const defaultImage = _PrettyQrSettings.kDefaultQrDecorationImage;
     final image = widget.decoration.image != null ? null : defaultImage;
 
-    widget.onChanged?.call(PrettyQrDecoration(
-      image: image,
-      shape: widget.decoration.shape,
-      quietZone: widget.decoration.quietZone,
-      background: widget.decoration.background,
-    ));
+    widget.onChanged?.call(
+      PrettyQrDecoration(
+        image: image,
+        shape: widget.decoration.shape,
+        quietZone: widget.decoration.quietZone,
+        background: widget.decoration.background,
+      ),
+    );
   }
 
   @protected
-  void changeImagePosition(
-    final PrettyQrDecorationImagePosition value,
-  ) {
+  void changeImagePosition(final PrettyQrDecorationImagePosition value) {
     final image = widget.decoration.image?.copyWith(position: value);
     widget.onChanged?.call(widget.decoration.copyWith(image: image));
   }
@@ -678,9 +628,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
         unifiedFinderPattern: random.nextBool(),
         unifiedAlignmentPatterns: random.nextBool(),
       ),
-      PrettyQrSmoothSymbol(
-        color: colors[random.nextInt(colors.length)],
-      ),
+      PrettyQrSmoothSymbol(color: colors[random.nextInt(colors.length)]),
       PrettyQrSquaresSymbol(
         color: colors[random.nextInt(colors.length)],
         density: 0.86,
