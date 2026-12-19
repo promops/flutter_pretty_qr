@@ -35,7 +35,7 @@ PrettyQrView.data(
     image: PrettyQrDecorationImage(
       image: AssetImage('images/flutter.png'),
     ),
-    quietZone: PrettyQrQuietZone.standart,
+    quietZone: PrettyQrQuietZone.standard,
   ),
 )
 ```
@@ -50,8 +50,9 @@ late QrImage qrImage;
 void initState() {
   super.initState();
 
-  qrCode = QrCode(
+  final qrCode = QrCode(
     payload: QrPayload.fromString('https://pub.dev/packages/pretty_qr_code'),
+    minTypeNumber: 8,
     errorCorrectLevel: QrErrorCorrectLevel.high,
   );
 
@@ -91,8 +92,8 @@ PrettyQrView.data(
 You can save the QR code as an image using the [toImage](https://pub.dev/documentation/pretty_qr_code/latest/pretty_qr_code/PrettyQrImageExtension/toImage.html) or [toImageAsBytes](https://pub.dev/documentation/pretty_qr_code/latest/pretty_qr_code/PrettyQrImageExtension/toImageAsBytes.html) extension methods that apply to `QrImage`. Optionally, the `configuration` parameter may be used to set additional saving options, such as pixel ratio or text direction.
 
 ```dart
-final qrCode = QrCode.fromData(
-  data: 'lorem ipsum dolor sit amet',
+final qrCode = QrCode(
+  payload: QrPayload.fromString('lorem ipsum dolor sit amet'),
   errorCorrectLevel: QrErrorCorrectLevel.high,
 );
 
