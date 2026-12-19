@@ -19,7 +19,7 @@ export 'src/base/components/pretty_qr_component.dart';
 // painting
 export 'src/painting/pretty_qr_brush.dart';
 export 'src/painting/pretty_qr_clipper.dart';
-export 'src/painting/pretty_qr_shape.dart' hide clampDouble;
+export 'src/painting/pretty_qr_shape.dart';
 export 'src/painting/pretty_qr_quiet_zone.dart';
 
 export 'src/painting/clippers/pretty_qr_circle_clipper.dart';

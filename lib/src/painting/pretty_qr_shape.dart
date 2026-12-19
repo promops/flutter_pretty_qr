@@ -1,5 +1,3 @@
-// ignore_for_file: prefer-static-class, delete clampDouble after min flutter version upgrade.
-
 import 'dart:ui';
 
 import 'package:meta/meta.dart';
@@ -238,14 +236,4 @@ class PrettyQrCustomShape extends PrettyQrShape {
         other.timingPatterns == timingPatterns &&
         other.alignmentPatterns == alignmentPatterns;
   }
-}
-
-/// Same as [num.clamp] but optimized for a non-null [double].
-@internal
-double clampDouble(double x, double min, double max) {
-  assert(min <= max && !max.isNaN && !min.isNaN);
-  if (x < min) return min;
-  if (x > max) return max;
-  if (x.isNaN) return max;
-  return x;
 }

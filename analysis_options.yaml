@@ -18,6 +18,8 @@ dart_code_metrics:
     avoid-adjacent-strings: false
     avoid-immediately-invoked-functions: false
     avoid-inferrable-type-arguments: false
+    avoid-long-parameter-list: 
+      ignore-optional: true
     avoid-nested-shorthands: true
     avoid-returning-cascades: false
     avoid-similar-names:

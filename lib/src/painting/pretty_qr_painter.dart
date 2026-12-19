@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:pretty_qr_code/src/base/pretty_qr_matrix.dart';
 
 import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
-import 'package:pretty_qr_code/src/rendering/pretty_qr_render_capabilities.dart';
 
 import 'package:pretty_qr_code/src/painting/pretty_qr_brush.dart';
 import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration.dart';
@@ -166,14 +165,12 @@ class PrettyQrPainter {
         continue;
       }
 
-      if (PrettyQrRenderCapabilities.enableClippersForNestedImage) {
-        final intersectedModulePath = Path.combine(
-          PathOperation.intersect,
-          clippedPath,
-          Path()..addRect(module.toRect(moduleDimension, shapeBounds.topLeft)),
-        );
-        if (intersectedModulePath.getBounds().isEmpty) continue;
-      }
+      final intersectedModulePath = Path.combine(
+        PathOperation.intersect,
+        clippedPath,
+        Path()..addRect(module.toRect(moduleDimension, shapeBounds.topLeft)),
+      );
+      if (intersectedModulePath.getBounds().isEmpty) continue;
 
       // ignore: avoid-ignoring-return-values, doesn't matter.
       excludedPoints.add(module.position);
