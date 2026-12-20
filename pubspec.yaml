@@ -11,7 +11,7 @@ topics:
 
 screenshots:
   - description: A smoothed QR code.
-    path: resources/qr-code-blue.png
+    path: resources/pretty-qr-code-thumbnail.webp
 
 environment:
   sdk: '>=3.11.0 <4.0.0'
