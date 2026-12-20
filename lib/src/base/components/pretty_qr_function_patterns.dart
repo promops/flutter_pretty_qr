@@ -16,10 +16,8 @@ class PrettyQrPositionDetectionPattern extends Rectangle<int>
 
   /// Creates a `Position Detection Pattern`.
   @literal
-  const PrettyQrPositionDetectionPattern(
-    final int left,
-    final int top,
-  ) : super(left, top, dimension - 1, dimension - 1);
+  const PrettyQrPositionDetectionPattern(int left, int top)
+    : super(left, top, dimension - 1, dimension - 1);
 }
 
 /// The QR Code `Finder Pattern`.
@@ -90,8 +88,7 @@ class PrettyQrFinderPattern implements PrettyQrFunctionPatternComponent {
 /// {@endtemplate}
 @sealed
 @immutable
-class PrettyQrAlignmentPattern extends Rectangle<int>
-    implements PrettyQrFunctionPatternComponent {
+class PrettyQrAlignmentPattern extends Rectangle<int> implements PrettyQrFunctionPatternComponent {
   /// The `Position Detection Pattern` dimension.
   static const dimension = 5;
 
@@ -111,10 +108,8 @@ class PrettyQrAlignmentPattern extends Rectangle<int>
 
   /// Creates an `Alignment Patter`.
   @literal
-  const PrettyQrAlignmentPattern(
-    final int left,
-    final int top,
-  ) : super(left, top, dimension - 1, dimension - 1);
+  const PrettyQrAlignmentPattern(int left, int top)
+    : super(left, top, dimension - 1, dimension - 1);
 
   /// The center point of this pattern.
   @nonVirtual
@@ -153,8 +148,7 @@ class PrettyQrAlignmentPattern extends Rectangle<int>
 /// {@endtemplate}
 @sealed
 @immutable
-class PrettyQrTimingPattern extends Rectangle<int>
-    implements PrettyQrFunctionPatternComponent {
+class PrettyQrTimingPattern extends Rectangle<int> implements PrettyQrFunctionPatternComponent {
   /// The `Timing Pattern` offset.
   static const offset = PrettyQrPositionDetectionPattern.dimension - 1;
 
@@ -171,9 +165,7 @@ class PrettyQrTimingPattern extends Rectangle<int>
   );
 
   /// Creates a vertical timing pattern.
-  factory PrettyQrTimingPattern.verticalOf(
-    final PrettyQrVersion version,
-  ) {
+  factory PrettyQrTimingPattern.verticalOf(PrettyQrVersion version) {
     return PrettyQrTimingPattern._(
       offset,
       sidesMargin,
@@ -183,9 +175,7 @@ class PrettyQrTimingPattern extends Rectangle<int>
   }
 
   /// Creates a horizontal timing pattern.
-  factory PrettyQrTimingPattern.horizontalOf(
-    final PrettyQrVersion version,
-  ) {
+  factory PrettyQrTimingPattern.horizontalOf(PrettyQrVersion version) {
     return PrettyQrTimingPattern._(
       sidesMargin,
       offset,

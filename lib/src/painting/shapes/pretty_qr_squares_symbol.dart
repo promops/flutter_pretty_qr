@@ -4,8 +4,6 @@ import 'dart:ui';
 import 'package:meta/meta.dart';
 import 'package:flutter/painting.dart';
 
-import 'package:pretty_qr_code/src/base/pretty_qr_version.dart';
-
 import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
 import 'package:pretty_qr_code/src/rendering/pretty_qr_render_capabilities.dart';
 
@@ -43,8 +41,8 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
     this.density = 1,
     this.rounding = 0,
     this.unifiedFinderPattern = false,
-  })  : assert(density >= 0.0 && density <= 1.0),
-        assert(rounding >= 0.0 && rounding <= 1.0);
+  }) : assert(density >= 0.0 && density <= 1.0),
+       assert(rounding >= 0.0 && rounding <= 1.0);
 
   @override
   void paint(PrettyQrPaintingContext context) {
@@ -57,15 +55,15 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
     final fillPaint = brush.toPaint(
       canvasBounds,
       textDirection: context.textDirection,
-    )..style = PaintingStyle.fill;
-    fillPaint.strokeCap = StrokeCap.square;
+    )..style = .fill;
+    fillPaint.strokeCap = .square;
 
     if (unifiedFinderPattern) {
       final strokePaint = brush.toPaint(
         canvasBounds,
         textDirection: context.textDirection,
       );
-      strokePaint.style = PaintingStyle.stroke;
+      strokePaint.style = .stroke;
       strokePaint.strokeWidth = moduleDimension / 1.5;
 
       final detectionPatternDot = ContinuousRectangleBorder(
@@ -123,7 +121,7 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
     final modulesPoints = Float32List(matrix.length * 2);
 
     int modulesCount = 0;
-    for (final module in context.matrix) {
+    for (final module in matrix) {
       if (!module.isDark) continue;
       if (unifiedFinderPattern && module.isFinderPattern) continue;
 
@@ -156,7 +154,7 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
   @protected
   bool _needsAvoidComplexPaths(PrettyQrPaintingContext context) {
     if (PrettyQrRenderCapabilities.needsAvoidComplexPaths) return true;
-    return context.matrix.version > PrettyQrVersion.version16;
+    return context.matrix.version > .version16;
   }
 
   @override
@@ -175,8 +173,7 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
       color: PrettyQrBrush.lerp(a.color, color, t)!,
       density: lerpDouble(a.density, density, t)!,
       rounding: lerpDouble(a.rounding, rounding, t)!,
-      unifiedFinderPattern:
-          t < 0.5 ? a.unifiedFinderPattern : unifiedFinderPattern,
+      unifiedFinderPattern: t < 0.5 ? a.unifiedFinderPattern : unifiedFinderPattern,
     );
   }
 
@@ -196,8 +193,7 @@ class PrettyQrSquaresSymbol extends PrettyQrShape {
       color: PrettyQrBrush.lerp(color, b.color, t)!,
       density: lerpDouble(density, b.density, t)!,
       rounding: lerpDouble(rounding, b.rounding, t)!,
-      unifiedFinderPattern:
-          t < 0.5 ? unifiedFinderPattern : b.unifiedFinderPattern,
+      unifiedFinderPattern: t < 0.5 ? unifiedFinderPattern : b.unifiedFinderPattern,
     );
   }
 

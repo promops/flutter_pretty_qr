@@ -1,10 +1,9 @@
 /// Flutter widgets that makes it easy to render QR codes.
-library pretty_qr_code;
+library;
 
 export 'package:qr/qr.dart';
 
 // widgets
-export 'src/widgets/pretty_qr.dart';
 export 'src/widgets/pretty_qr_view.dart';
 export 'src/widgets/pretty_qr_theme.dart';
 
@@ -20,14 +19,13 @@ export 'src/base/components/pretty_qr_component.dart';
 // painting
 export 'src/painting/pretty_qr_brush.dart';
 export 'src/painting/pretty_qr_clipper.dart';
-export 'src/painting/pretty_qr_shape.dart' hide clampDouble;
+export 'src/painting/pretty_qr_shape.dart';
 export 'src/painting/pretty_qr_quiet_zone.dart';
 
 export 'src/painting/clippers/pretty_qr_circle_clipper.dart';
 export 'src/painting/clippers/pretty_qr_rectangle_clipper.dart';
 
 export 'src/painting/shapes/pretty_qr_dots_symbol.dart';
-export 'src/painting/shapes/pretty_qr_rounded_symbol.dart';
 export 'src/painting/shapes/pretty_qr_smooth_symbol.dart';
 export 'src/painting/shapes/pretty_qr_squares_symbol.dart';
 

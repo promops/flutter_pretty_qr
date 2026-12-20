@@ -48,10 +48,10 @@ class PrettyQrRenderView extends RenderBox {
   PrettyQrRenderView({
     required QrImage qrImage,
     required PrettyQrDecoration decoration,
-    final ImageConfiguration configuration = ImageConfiguration.empty,
-  })  : _qrImage = qrImage,
-        _decoration = decoration,
-        _configuration = configuration;
+    ImageConfiguration configuration = .empty,
+  }) : _qrImage = qrImage,
+       _decoration = decoration,
+       _configuration = configuration;
 
   /// {@macro pretty_qr_code.rendering.PrettyQrRenderView.qrImage}
   QrImage get qrImage {
@@ -132,7 +132,7 @@ class PrettyQrRenderView extends RenderBox {
   @override
   void paint(PaintingContext context, Offset offset) {
     context.canvas.save();
-    if (offset != Offset.zero) {
+    if (offset != .zero) {
       context.canvas.translate(offset.dx, offset.dy);
     }
 

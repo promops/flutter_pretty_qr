@@ -26,14 +26,13 @@ enum PrettyQrNeighbourDirection {
   bottom(0, 1),
 
   /// The bottom right corner.
-  bottomRight(1, 1);
+  bottomRight(1, 1)
+  ;
 
   /// The distance fraction in the horizontal direction.
-  @nonVirtual
   final int x;
 
   /// The distance fraction in the vertical direction.
-  @nonVirtual
   final int y;
 
   /// {@macro pretty_qr_code.base.PrettyQrNeighbourDirection}

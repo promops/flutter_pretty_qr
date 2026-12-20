@@ -8,8 +8,8 @@ extension PrettyQrModuleExtension on PrettyQrModule {
   /// Returns this QR code module as floating-point rectangle with given offset.
   @pragma('vm:prefer-inline')
   Rect toRect(
-    final double dimension, [
-    final Offset offset = Offset.zero,
+    double dimension, [
+    Offset offset = .zero,
   ]) {
     return Rect.fromLTWH(
       offset.dx + dimension * x,
@@ -23,7 +23,7 @@ extension PrettyQrModuleExtension on PrettyQrModule {
   /// are relative to a given QR code.
   @pragma('vm:prefer-inline')
   Rect resolveRect(
-    final PrettyQrPaintingContext context,
+    PrettyQrPaintingContext context,
   ) {
     return toRect(context.moduleDimension, context.estimatedBounds.topLeft);
   }
