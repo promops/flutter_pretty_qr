@@ -8,6 +8,8 @@ import 'package:pretty_qr_code/src/base/pretty_qr_matrix.dart';
 import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
 
 import 'package:pretty_qr_code/src/painting/pretty_qr_brush.dart';
+import 'package:pretty_qr_code/src/painting/pretty_qr_shape.dart';
+import 'package:pretty_qr_code/src/painting/shapes/pretty_qr_squares_symbol.dart';
 import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration.dart';
 import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration_image.dart';
 import 'package:pretty_qr_code/src/painting/extensions/pretty_qr_module_extensions.dart';
@@ -46,6 +48,12 @@ final class PrettyQrPainter {
     required this.decoration,
   });
 
+  /// The shape to paint, the default one if the [decoration] has no shape.
+  @protected
+  PrettyQrShape get _shape {
+    return decoration.shape ?? const PrettyQrSquaresSymbol();
+  }
+
   /// Draw the QR code image onto the given canvas.
   @nonVirtual
   void paint(
@@ -73,16 +81,16 @@ final class PrettyQrPainter {
 
     final image = decoration.image;
     if (image == null) {
-      decoration.shape.paint(context);
+      _shape.paint(context);
       return;
     }
 
     if (image.position == .foreground) {
-      decoration.shape.paint(context);
+      _shape.paint(context);
     }
 
     final imageScale = image.scale.clamp(0.0, 1.0);
-    final shapeBounds = decoration.shape.getBounds(context);
+    final shapeBounds = _shape.getBounds(context);
     final imagePadding = (image.padding * imageScale).resolve(
       configuration.textDirection,
     );
@@ -121,7 +129,7 @@ final class PrettyQrPainter {
       case .foreground:
         break; // the QR code is already drawn
       case .background:
-        decoration.shape.paint(context);
+        _shape.paint(context);
       case .embedded:
         try {
           if (!identical(_sourceMatrix, context.matrix)) {
@@ -133,9 +141,9 @@ final class PrettyQrPainter {
             context,
             clippedPath: imageClipPath.shift(imageScaledRect.topLeft),
           );
-          decoration.shape.paint(context.copyWith(matrix: _clippedMatrix));
+          _shape.paint(context.copyWith(matrix: _clippedMatrix));
         } on Object catch (error, stackTrace) {
-          decoration.shape.paint(context);
+          _shape.paint(context);
           assert(() {
             FlutterError.reportError(
               FlutterErrorDetails(
@@ -158,7 +166,7 @@ final class PrettyQrPainter {
     required Path clippedPath,
   }) {
     final clipBounds = clippedPath.getBounds();
-    final shapeBounds = decoration.shape.getBounds(context);
+    final shapeBounds = _shape.getBounds(context);
 
     final matrixDimension = context.matrix.dimension;
     final moduleDimension = shapeBounds.longestSide / matrixDimension;

@@ -1,11 +1,16 @@
 import 'package:qr/qr.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pretty_qr_code/src/base/pretty_qr_version.dart';
+import 'package:pretty_qr_code/src/painting/pretty_qr_shape.dart';
 import 'package:pretty_qr_code/src/rendering/pretty_qr_render_view.dart';
+import 'package:pretty_qr_code/src/painting/shapes/pretty_qr_smooth_symbol.dart';
+import 'package:pretty_qr_code/src/painting/shapes/pretty_qr_squares_symbol.dart';
+import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration.dart';
 
 import 'package:pretty_qr_code/src/widgets/pretty_qr_view.dart';
+import 'package:pretty_qr_code/src/widgets/pretty_qr_theme.dart';
 
 extension on WidgetTester {
   /// Returns the QR code version that is currently being rendered.
@@ -15,9 +20,95 @@ extension on WidgetTester {
     );
     return renderObject.qrMatrix.version;
   }
+
+  /// Returns the QR code shape that is currently being rendered.
+  PrettyQrShape? get renderedQrShape {
+    final renderObject = this.renderObject<PrettyQrRenderView>(
+      find.byType(PrettyQrView),
+    );
+    return renderObject.decoration.shape;
+  }
 }
 
 void main() {
+  group('PrettyQrView', () {
+    testWidgets(
+      'uses the theme shape when the decoration shape is not specified',
+      (tester) async {
+        // arrange
+        const themeShape = PrettyQrSquaresSymbol(color: Colors.green);
+
+        // act
+        await tester.pumpWidget(
+          Theme(
+            data: ThemeData(
+              extensions: const [
+                PrettyQrTheme(decoration: PrettyQrDecoration(shape: themeShape)),
+              ],
+            ),
+            child: Center(
+              child: PrettyQrView.data(
+                data: 'lorem',
+                decoration: const PrettyQrDecoration(background: Colors.white),
+              ),
+            ),
+          ),
+        );
+
+        // assert
+        expect(tester.renderedQrShape, equals(themeShape));
+      },
+    );
+
+    testWidgets(
+      'uses the decoration shape when it is specified',
+      (tester) async {
+        // arrange
+        const decorationShape = PrettyQrSmoothSymbol(color: Colors.red);
+
+        // act
+        await tester.pumpWidget(
+          Theme(
+            data: ThemeData(
+              extensions: const [
+                PrettyQrTheme(
+                  decoration: PrettyQrDecoration(shape: PrettyQrSquaresSymbol()),
+                ),
+              ],
+            ),
+            child: Center(
+              child: PrettyQrView.data(
+                data: 'lorem',
+                decoration: const PrettyQrDecoration(shape: decorationShape),
+              ),
+            ),
+          ),
+        );
+
+        // assert
+        expect(tester.renderedQrShape, equals(decorationShape));
+      },
+    );
+
+    testWidgets(
+      'uses the default shape when there is no theme',
+      (tester) async {
+        // act
+        await tester.pumpWidget(
+          Center(
+            child: PrettyQrView.data(
+              data: 'lorem',
+              decoration: const PrettyQrDecoration(background: Colors.white),
+            ),
+          ),
+        );
+
+        // assert
+        expect(tester.renderedQrShape, equals(const PrettyQrSmoothSymbol()));
+      },
+    );
+  });
+
   group('PrettyQrView.data', () {
     testWidgets(
       'uses the smallest type number that fits the data by default',

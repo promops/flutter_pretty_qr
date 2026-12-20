@@ -143,23 +143,6 @@ class PrettyQrMatrix extends Iterable<PrettyQrModule> {
     return elementAt(y * dimension + x);
   }
 
-  /// {@macro pretty_qr_code.PrettyQrMatrix.moduleAt}
-  @Deprecated(
-    'Please use `moduleAt` instead. '
-    'This feature was deprecated after v4.0.0.',
-  )
-  PrettyQrModule getModule(int x, int y) {
-    return moduleAt(x, y);
-  }
-
-  /// Set `isDark` equals to `false` fot the module at position [x], [y].
-  @nonVirtual
-  @Deprecated('This feature was deprecated after v4.0.0.')
-  void removeDarkAt(int x, int y) {
-    final module = moduleAt(x, y);
-    modules[y * version.dimension + x] = module.toBlank();
-  }
-
   /// Tests whether [rect] corners is inside of QR code matrix.
   @nonVirtual
   bool containsRectCorners(Rectangle<int> rect) {

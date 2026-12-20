@@ -506,34 +506,6 @@ void main() {
       },
     );
 
-    group('value', () {
-      test(
-        'return transparent when gradient colors is empty',
-        () {
-          // arrange
-          const brush = PrettyQrGradientBrush(
-            gradient: LinearGradient(colors: []),
-          );
-
-          // assert
-          // ignore: deprecated_member_use, backward compatibility.
-          expect(brush.value, equals(0x00000000));
-        },
-      );
-
-      test(
-        'return first color from gradient when colors is not empty',
-        () {
-          // arrange
-          final brush = PrettyQrGradientBrush(gradient: testGradient);
-
-          // assert
-          // ignore: deprecated_member_use, backward compatibility.
-          expect(brush.value, equals(testColor.toARGB32()));
-        },
-      );
-    });
-
     group('color components', () {
       test(
         'return transparent when gradient colors is empty',

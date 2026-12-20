@@ -50,6 +50,32 @@ void main() {
       );
 
       test(
+        'uses theme shape when current decoration shape is not specified',
+        () {
+          // arrange
+          const decoration = PrettyQrDecoration(background: Colors.red);
+          const prettyQrTheme = PrettyQrTheme(
+            decoration: PrettyQrDecoration(
+              shape: PrettyQrSmoothSymbol(color: Colors.green),
+            ),
+          );
+
+          // act
+          final mergedDecoration = decoration.applyDefaults(prettyQrTheme);
+
+          // assert
+          expect(
+            mergedDecoration.shape,
+            equals(prettyQrTheme.decoration.shape),
+          );
+          expect(
+            mergedDecoration.background,
+            equals(decoration.background),
+          );
+        },
+      );
+
+      test(
         'correctly merged current decoration with theme decoration',
         () {
           // arrange

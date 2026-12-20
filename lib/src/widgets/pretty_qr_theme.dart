@@ -49,9 +49,8 @@ class PrettyQrTheme extends ThemeExtension<PrettyQrTheme> with Diagnosticable {
   factory PrettyQrTheme.of(
     final BuildContext context,
   ) {
-    final themeExtension = Theme.of(context).extensions[PrettyQrTheme];
-    // ignore: avoid-type-casts, see issue: https://github.com/flutter/flutter/issues/103313.
-    return themeExtension as PrettyQrTheme? ?? const PrettyQrTheme.fallback();
+    final themeExtension = Theme.of(context).extension<PrettyQrTheme>();
+    return themeExtension ?? const PrettyQrTheme.fallback();
   }
 
   /// Creates a copy of this theme with the given fields replaced by the

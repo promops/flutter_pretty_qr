@@ -82,21 +82,6 @@ class PrettyQrModule extends Point<int> {
     return isDark ? PrettyQrModule(x, y, type: type, isDark: false) : this;
   }
 
-  /// Creates a copy of this [PrettyQrModule] but with the given fields
-  /// replaced with the new values.
-  @factory
-  @useResult
-  @Deprecated(
-    'Please use `toBlank` instead. '
-    'This feature was deprecated after v4.0.0.',
-  )
-  // ignore: avoid-incomplete-copy-with, intentionally omitted.
-  PrettyQrModule copyWith({
-    final bool? isDark,
-  }) {
-    return PrettyQrModule(x, y, type: type, isDark: isDark ?? this.isDark);
-  }
-
   @override
   int get hashCode {
     return Object.hash(super.hashCode, isDark, type);

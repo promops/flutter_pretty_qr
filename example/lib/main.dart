@@ -1,4 +1,4 @@
-// ignore_for_file: experimental_member_use, deprecated_member_use
+// ignore_for_file: experimental_member_use
 
 import 'dart:math';
 
@@ -302,7 +302,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
             return PopupMenuButton(
               onSelected: changeShape,
               constraints: BoxConstraints(minWidth: constraints.maxWidth),
-              initialValue: widget.decoration.shape.runtimeType,
+              initialValue: widget.decoration.shape?.runtimeType,
               itemBuilder: (context) {
                 return [
                   const PopupMenuItem(
@@ -558,7 +558,9 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
       widget.decoration.copyWith(
         background: widget.decoration.background != Colors.transparent
             ? Colors.transparent
-            : _PrettyQrSettings.kDefaultQrDecorationBrush.withOpacity(0.1),
+            : _PrettyQrSettings.kDefaultQrDecorationBrush.withValues(
+                alpha: 0.1,
+              ),
       ),
     );
   }
@@ -670,7 +672,7 @@ class PrettyQrFlutterLogoClipper implements PrettyQrClipper {
       ..close();
 
     return logoPath.transform(
-      (Matrix4.identity()..scale(size.width, size.height)).storage,
+      Matrix4.diagonal3Values(size.width, size.height, 1.0).storage,
     );
   }
 }
