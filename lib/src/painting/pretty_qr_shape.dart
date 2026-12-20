@@ -27,10 +27,10 @@ abstract class PrettyQrShape {
   @literal
   @experimental
   const factory PrettyQrShape.custom(
-    final PrettyQrShape shape, {
-    final PrettyQrShape? finderPattern,
-    final PrettyQrShape? timingPatterns,
-    final PrettyQrShape? alignmentPatterns,
+    PrettyQrShape shape, {
+    PrettyQrShape? finderPattern,
+    PrettyQrShape? timingPatterns,
+    PrettyQrShape? alignmentPatterns,
   }) = PrettyQrCustomShape;
 
   /// Linearly interpolates from another [PrettyQrShape] (which may be of a
@@ -65,9 +65,9 @@ abstract class PrettyQrShape {
   ///
   /// {@macro dart.ui.shadow.lerp}
   static PrettyQrShape? lerp(
-    final PrettyQrShape? a,
-    final PrettyQrShape? b,
-    final double t,
+    PrettyQrShape? a,
+    PrettyQrShape? b,
+    double t,
   ) {
     if (identical(a, b)) {
       return a;

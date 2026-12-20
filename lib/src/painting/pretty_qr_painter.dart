@@ -57,8 +57,8 @@ final class PrettyQrPainter {
   /// Draw the QR code image onto the given canvas.
   @nonVirtual
   void paint(
-    final PrettyQrPaintingContext context,
-    final ImageConfiguration configuration,
+    PrettyQrPaintingContext context,
+    ImageConfiguration configuration,
   ) {
     final background = decoration.background;
     if (background != null) {
@@ -162,7 +162,7 @@ final class PrettyQrPainter {
 
   @protected
   PrettyQrMatrix _prepareMatrix(
-    final PrettyQrPaintingContext context, {
+    PrettyQrPaintingContext context, {
     required Path clippedPath,
   }) {
     final clipBounds = clippedPath.getBounds();

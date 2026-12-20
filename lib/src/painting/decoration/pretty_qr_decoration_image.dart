@@ -66,20 +66,20 @@ class PrettyQrDecorationImage extends DecorationImage {
   @factory
   @useResult
   PrettyQrDecorationImage copyWith({
-    final ImageProvider? image,
-    final double? scale,
-    final ImageErrorListener? onError,
-    final ColorFilter? colorFilter,
-    final BoxFit? fit,
-    final ImageRepeat? repeat,
-    final bool? matchTextDirection,
-    final double? opacity,
-    final FilterQuality? filterQuality,
-    final bool? invertColors,
-    final bool? isAntiAlias,
-    final EdgeInsetsGeometry? padding,
-    final PrettyQrClipper? clipper,
-    final PrettyQrDecorationImagePosition? position,
+    ImageProvider? image,
+    double? scale,
+    ImageErrorListener? onError,
+    ColorFilter? colorFilter,
+    BoxFit? fit,
+    ImageRepeat? repeat,
+    bool? matchTextDirection,
+    double? opacity,
+    FilterQuality? filterQuality,
+    bool? invertColors,
+    bool? isAntiAlias,
+    EdgeInsetsGeometry? padding,
+    PrettyQrClipper? clipper,
+    PrettyQrDecorationImagePosition? position,
   }) {
     return PrettyQrDecorationImage(
       image: image ?? this.image,
@@ -103,9 +103,9 @@ class PrettyQrDecorationImage extends DecorationImage {
   ///
   /// {@macro dart.ui.shadow.lerp}
   static PrettyQrDecorationImage? lerp(
-    final PrettyQrDecorationImage? a,
-    final PrettyQrDecorationImage? b,
-    final double t,
+    PrettyQrDecorationImage? a,
+    PrettyQrDecorationImage? b,
+    double t,
   ) {
     if (identical(a, b)) {
       return a;

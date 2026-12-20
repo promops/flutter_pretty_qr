@@ -144,9 +144,7 @@ enum PrettyQrVersion {
   }) : dimension = value * 4 + 17;
 
   /// Returns [PrettyQrVersion] corresponding to the passed [value].
-  factory PrettyQrVersion.of(
-    final int value,
-  ) {
+  factory PrettyQrVersion.of(int value) {
     for (final version in values) {
       if (version.value == value) return version;
     }

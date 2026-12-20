@@ -11,7 +11,7 @@ extension PrettyQrModuleExtension on Point<int> {
   /// Returns a [PrettyQrComponentType] for this module that depends on QR Code
   /// [version].
   PrettyQrComponentType resolveType(
-    final PrettyQrVersion version,
+    PrettyQrVersion version,
   ) {
     // belongs to finder pattern
     final finderPattern = PrettyQrFinderPattern.of(version);

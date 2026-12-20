@@ -50,12 +50,12 @@ class PrettyQrView extends LeafRenderObjectWidget {
   /// Creates a widget that displays an QR symbol obtained from a [data].
   @factory
   static Widget data({
-    required final String data,
-    final Key? key,
-    final PrettyQrDecoration? decoration,
-    final ImageErrorWidgetBuilder? errorBuilder,
-    final int minTypeNumber = 1,
-    final QrErrorCorrectLevel errorCorrectLevel = .low,
+    required String data,
+    Key? key,
+    PrettyQrDecoration? decoration,
+    ImageErrorWidgetBuilder? errorBuilder,
+    int minTypeNumber = 1,
+    QrErrorCorrectLevel errorCorrectLevel = .low,
   }) {
     return PrettyQrDataView(
       key: key,
@@ -78,8 +78,8 @@ class PrettyQrView extends LeafRenderObjectWidget {
 
   @override
   void updateRenderObject(
-    final BuildContext context,
-    final PrettyQrRenderView renderObject,
+    BuildContext context,
+    PrettyQrRenderView renderObject,
   ) {
     renderObject
       ..qrImage = qrImage

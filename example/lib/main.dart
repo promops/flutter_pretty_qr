@@ -486,7 +486,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
   }
 
   @protected
-  void changeShape(final Type type) {
+  void changeShape(Type type) {
     var shape = widget.decoration.shape;
     switch (type) {
       case const (PrettyQrDotsSymbol):
@@ -601,7 +601,7 @@ class _PrettyQrSettingsState extends State<_PrettyQrSettings> {
   }
 
   @protected
-  void changeImagePosition(final PrettyQrDecorationImagePosition value) {
+  void changeImagePosition(PrettyQrDecorationImagePosition value) {
     final image = widget.decoration.image?.copyWith(position: value);
     widget.onChanged?.call(widget.decoration.copyWith(image: image));
   }

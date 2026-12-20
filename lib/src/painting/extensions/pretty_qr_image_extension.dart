@@ -18,9 +18,9 @@ import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
 extension PrettyQrImageExtension on QrImage {
   /// Returns the QR code as image.
   Future<ui.Image> toImage({
-    required final int size,
-    final PrettyQrDecoration decoration = const PrettyQrDecoration(),
-    final ImageConfiguration configuration = .empty,
+    required int size,
+    PrettyQrDecoration decoration = const PrettyQrDecoration(),
+    ImageConfiguration configuration = .empty,
   }) {
     final imageSize = Size.square(size.toDouble());
     final imageCompleter = Completer<ui.Image>();
@@ -79,10 +79,10 @@ extension PrettyQrImageExtension on QrImage {
 
   /// Returns the QR code image as a list of bytes.
   Future<ByteData?> toImageAsBytes({
-    required final int size,
-    final ui.ImageByteFormat format = ui.ImageByteFormat.png,
-    final PrettyQrDecoration decoration = const PrettyQrDecoration(),
-    final ImageConfiguration configuration = ImageConfiguration.empty,
+    required int size,
+    ui.ImageByteFormat format = ui.ImageByteFormat.png,
+    PrettyQrDecoration decoration = const PrettyQrDecoration(),
+    ImageConfiguration configuration = ImageConfiguration.empty,
   }) async {
     final image = await toImage(
       size: size,

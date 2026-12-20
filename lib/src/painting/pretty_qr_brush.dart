@@ -39,14 +39,12 @@ abstract class PrettyQrBrush extends Color {
 
   /// {@macro pretty_qr_code.painting.PrettyQrSolidBrush}
   @literal
-  const factory PrettyQrBrush.solid(
-    final int value,
-  ) = PrettyQrSolidBrush;
+  const factory PrettyQrBrush.solid(int value) = PrettyQrSolidBrush;
 
   /// {@macro pretty_qr_code.painting.PrettyQrGradientBrush}
   @literal
   const factory PrettyQrBrush.gradient({
-    required final Gradient gradient,
+    required Gradient gradient,
   }) = PrettyQrGradientBrush;
 
   /// Returns a [Paint] for this brush to fill the given [rect].
@@ -55,11 +53,7 @@ abstract class PrettyQrBrush extends Color {
   /// Linearly interpolates between two [PrettyQrBrush]s.
   ///
   /// {@macro dart.ui.shadow.lerp}
-  static Color? lerp(
-    final Color? a,
-    final Color? b,
-    final double t,
-  ) {
+  static Color? lerp(Color? a, Color? b, double t) {
     if (identical(a, b)) return a;
 
     if (t <= 0.0) return a;

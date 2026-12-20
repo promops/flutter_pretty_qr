@@ -48,7 +48,7 @@ class PrettyQrRenderView extends RenderBox {
   PrettyQrRenderView({
     required QrImage qrImage,
     required PrettyQrDecoration decoration,
-    final ImageConfiguration configuration = .empty,
+    ImageConfiguration configuration = .empty,
   }) : _qrImage = qrImage,
        _decoration = decoration,
        _configuration = configuration;

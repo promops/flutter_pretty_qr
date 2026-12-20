@@ -52,10 +52,10 @@ class PrettyQrDecoration with Diagnosticable {
   @factory
   @useResult
   PrettyQrDecoration copyWith({
-    final PrettyQrShape? shape,
-    final PrettyQrDecorationImage? image,
-    final PrettyQrQuietZone? quietZone,
-    final Color? background,
+    PrettyQrShape? shape,
+    PrettyQrDecorationImage? image,
+    PrettyQrQuietZone? quietZone,
+    Color? background,
   }) {
     return PrettyQrDecoration(
       shape: shape ?? this.shape,
@@ -76,9 +76,9 @@ class PrettyQrDecoration with Diagnosticable {
   /// {@macro dart.ui.shadow.lerp}
   @factory
   static PrettyQrDecoration? lerp(
-    final PrettyQrDecoration? a,
-    final PrettyQrDecoration? b,
-    final double t,
+    PrettyQrDecoration? a,
+    PrettyQrDecoration? b,
+    double t,
   ) {
     if (identical(a, b)) {
       return a;

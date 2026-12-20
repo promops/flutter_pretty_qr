@@ -77,8 +77,8 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
   @protected
   @pragma('vm:prefer-inline')
   RRect transformDarkModuleRect(
-    final Rect moduleRect,
-    final Set<PrettyQrNeighbourDirection> neighbours,
+    Rect moduleRect,
+    Set<PrettyQrNeighbourDirection> neighbours,
   ) {
     final cornersRadius = Radius.circular(
       moduleRect.shortestSide / 2 * roundFactor.clamp(0.0, 1.0),
@@ -100,8 +100,8 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
   @protected
   @pragma('vm:prefer-inline')
   Path transformWhiteModuleRect(
-    final Rect moduleRect,
-    final Set<PrettyQrNeighbourDirection> neighbours,
+    Rect moduleRect,
+    Set<PrettyQrNeighbourDirection> neighbours,
   ) {
     final path = Path();
     final padding = (roundFactor / 2).clamp(0.0, 0.5) * moduleRect.longestSide;
