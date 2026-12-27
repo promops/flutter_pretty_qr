@@ -21,7 +21,7 @@ import 'package:pretty_qr_code/src/widgets/extensions/pretty_qr_decoration_theme
 /// ```dart
 /// PrettyQrView.data(
 ///   data: '...',
-///   errorCorrectLevel: QrErrorCorrectLevel.H,
+///   errorCorrectLevel: QrErrorCorrectLevel.high,
 ///   decoration: const PrettyQrDecoration(
 ///     shape: PrettyQrSmoothSymbol(),
 ///     image: PrettyQrDecorationImage(
@@ -45,25 +45,23 @@ class PrettyQrView extends LeafRenderObjectWidget {
 
   /// Creates a widget that displays an QR symbol obtained from a [qrImage].
   @literal
-  const PrettyQrView({
-    required this.qrImage,
-    super.key,
-    this.decoration,
-  });
+  const PrettyQrView({required this.qrImage, super.key, this.decoration});
 
   /// Creates a widget that displays an QR symbol obtained from a [data].
   @factory
   static Widget data({
-    required final String data,
-    final Key? key,
-    final PrettyQrDecoration? decoration,
-    final ImageErrorWidgetBuilder? errorBuilder,
-    final int errorCorrectLevel = QrErrorCorrectLevel.L,
+    required String data,
+    Key? key,
+    PrettyQrDecoration? decoration,
+    ImageErrorWidgetBuilder? errorBuilder,
+    int minTypeNumber = 1,
+    QrErrorCorrectLevel errorCorrectLevel = .low,
   }) {
     return PrettyQrDataView(
       key: key,
       data: data,
       decoration: decoration,
+      minTypeNumber: minTypeNumber,
       errorCorrectLevel: errorCorrectLevel,
       errorBuilder: errorBuilder,
     );
@@ -80,10 +78,9 @@ class PrettyQrView extends LeafRenderObjectWidget {
 
   @override
   void updateRenderObject(
-    final BuildContext context,
-    final PrettyQrRenderView renderObject,
+    BuildContext context,
+    PrettyQrRenderView renderObject,
   ) {
-    // ignore: avoid-mutating-parameters, updates the current render object.
     renderObject
       ..qrImage = qrImage
       ..configuration = createLocalImageConfiguration(context)

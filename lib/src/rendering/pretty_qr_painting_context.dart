@@ -53,9 +53,9 @@ class PrettyQrPaintingContext {
   @factory
   @useResult
   PrettyQrPaintingContext copyWith({
-    final Rect? estimatedBounds,
-    final PrettyQrMatrix? matrix,
-    final TextDirection? textDirection,
+    Rect? estimatedBounds,
+    PrettyQrMatrix? matrix,
+    TextDirection? textDirection,
   }) {
     return PrettyQrPaintingContext(
       canvas,

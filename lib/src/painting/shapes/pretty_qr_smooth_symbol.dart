@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:meta/meta.dart';
 import 'package:flutter/painting.dart';
 
-import 'package:pretty_qr_code/src/base/pretty_qr_version.dart';
 import 'package:pretty_qr_code/src/base/pretty_qr_neighbour_direction.dart';
 import 'package:pretty_qr_code/src/base/extensions/pretty_qr_neighbour_direction_extensions.dart';
 
@@ -30,8 +29,8 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
   const PrettyQrSmoothSymbol({
     this.roundFactor = 1,
     this.color = const Color(0xFF000000),
-  })  : assert(roundFactor <= 1, 'roundFactor must be less than 1'),
-        assert(roundFactor >= 0, 'roundFactor must be greater than 0');
+  }) : assert(roundFactor <= 1, 'roundFactor must be less than 1'),
+       assert(roundFactor >= 0, 'roundFactor must be greater than 0');
 
   @override
   void paint(PrettyQrPaintingContext context) {
@@ -72,14 +71,14 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
   @protected
   bool _needsAvoidComplexPaths(PrettyQrPaintingContext context) {
     if (PrettyQrRenderCapabilities.needsAvoidComplexPaths) return true;
-    return context.matrix.version > PrettyQrVersion.version16;
+    return context.matrix.version > .version16;
   }
 
   @protected
   @pragma('vm:prefer-inline')
   RRect transformDarkModuleRect(
-    final Rect moduleRect,
-    final Set<PrettyQrNeighbourDirection> neighbours,
+    Rect moduleRect,
+    Set<PrettyQrNeighbourDirection> neighbours,
   ) {
     final cornersRadius = Radius.circular(
       moduleRect.shortestSide / 2 * roundFactor.clamp(0.0, 1.0),
@@ -91,18 +90,18 @@ class PrettyQrSmoothSymbol extends PrettyQrShape {
 
     return RRect.fromRectAndCorners(
       moduleRect,
-      topLeft: neighbours.atTopOrLeft ? Radius.zero : cornersRadius,
-      topRight: neighbours.atTopOrRight ? Radius.zero : cornersRadius,
-      bottomLeft: neighbours.atBottomOrLeft ? Radius.zero : cornersRadius,
-      bottomRight: neighbours.atBottomOrRight ? Radius.zero : cornersRadius,
+      topLeft: neighbours.atTopOrLeft ? .zero : cornersRadius,
+      topRight: neighbours.atTopOrRight ? .zero : cornersRadius,
+      bottomLeft: neighbours.atBottomOrLeft ? .zero : cornersRadius,
+      bottomRight: neighbours.atBottomOrRight ? .zero : cornersRadius,
     );
   }
 
   @protected
   @pragma('vm:prefer-inline')
   Path transformWhiteModuleRect(
-    final Rect moduleRect,
-    final Set<PrettyQrNeighbourDirection> neighbours,
+    Rect moduleRect,
+    Set<PrettyQrNeighbourDirection> neighbours,
   ) {
     final path = Path();
     final padding = (roundFactor / 2).clamp(0.0, 0.5) * moduleRect.longestSide;

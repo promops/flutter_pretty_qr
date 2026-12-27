@@ -1,15 +1,15 @@
 import 'dart:math';
 
-import 'package:meta/meta.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:pretty_qr_code/src/base/pretty_qr_matrix.dart';
 
 import 'package:pretty_qr_code/src/rendering/pretty_qr_painting_context.dart';
-import 'package:pretty_qr_code/src/rendering/pretty_qr_render_capabilities.dart';
 
 import 'package:pretty_qr_code/src/painting/pretty_qr_brush.dart';
+import 'package:pretty_qr_code/src/painting/pretty_qr_shape.dart';
+import 'package:pretty_qr_code/src/painting/shapes/pretty_qr_squares_symbol.dart';
 import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration.dart';
 import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration_image.dart';
 import 'package:pretty_qr_code/src/painting/extensions/pretty_qr_module_extensions.dart';
@@ -19,7 +19,7 @@ import 'package:pretty_qr_code/src/painting/extensions/pretty_qr_quiet_zone_exte
 ///
 /// To obtain a painter, call [PrettyQrDecoration.createPainter].
 @internal
-class PrettyQrPainter {
+final class PrettyQrPainter {
   /// Callback that is invoked if an asynchronously-loading resource used by the
   /// decoration finishes loading. For example, an image. When this is invoked,
   /// the [paint] method should be called again.
@@ -29,6 +29,10 @@ class PrettyQrPainter {
   /// What decoration to paint.
   @nonVirtual
   final PrettyQrDecoration decoration;
+
+  /// The original QR code matrix.
+  @protected
+  PrettyQrMatrix? _sourceMatrix;
 
   /// The QR code clipped matrix cache.
   @protected
@@ -44,11 +48,17 @@ class PrettyQrPainter {
     required this.decoration,
   });
 
+  /// The shape to paint, the default one if the [decoration] has no shape.
+  @protected
+  PrettyQrShape get _shape {
+    return decoration.shape ?? const PrettyQrSquaresSymbol();
+  }
+
   /// Draw the QR code image onto the given canvas.
   @nonVirtual
   void paint(
-    final PrettyQrPaintingContext context,
-    final ImageConfiguration configuration,
+    PrettyQrPaintingContext context,
+    ImageConfiguration configuration,
   ) {
     final background = decoration.background;
     if (background != null) {
@@ -63,23 +73,24 @@ class PrettyQrPainter {
     }
 
     final quietZone = decoration.quietZone.resolveWidth(context);
+    final quietZoneScale = quietZone > 0 ? 1 - quietZone * 2 / context.boundsDimension : 1.0;
     if (quietZone > 0) {
       context.canvas.translate(quietZone, quietZone);
-      context.canvas.scale(1 - quietZone * 2 / context.boundsDimension);
+      context.canvas.scale(quietZoneScale);
     }
 
     final image = decoration.image;
     if (image == null) {
-      decoration.shape.paint(context);
+      _shape.paint(context);
       return;
     }
 
-    if (image.position == PrettyQrDecorationImagePosition.foreground) {
-      decoration.shape.paint(context);
+    if (image.position == .foreground) {
+      _shape.paint(context);
     }
 
     final imageScale = image.scale.clamp(0.0, 1.0);
-    final shapeBounds = decoration.shape.getBounds(context);
+    final shapeBounds = _shape.getBounds(context);
     final imagePadding = (image.padding * imageScale).resolve(
       configuration.textDirection,
     );
@@ -93,13 +104,17 @@ class PrettyQrPainter {
 
     final imageClipPath = image.clipper.getClip(imageScaledRect.size);
     final imageClipTransform = Matrix4.identity()
-      ..translate(
+      ..translateByDouble(
         imageDeflatedRect.topLeft.dx,
         imageDeflatedRect.topLeft.dy,
+        0.0,
+        1.0,
       )
-      ..scale(
+      ..scaleByDouble(
         imageDeflatedRect.width / imageScaledRect.width,
         imageDeflatedRect.height / imageScaledRect.height,
+        1.0,
+        1.0,
       );
 
     _decorationImagePainter ??= image.createPainter(onChanged);
@@ -107,24 +122,28 @@ class PrettyQrPainter {
       context.canvas,
       imageDeflatedRect,
       imageClipPath.transform(imageClipTransform.storage),
-      configuration.copyWith(size: imageDeflatedRect.size),
+      configuration.copyWith(size: imageDeflatedRect.size * quietZoneScale),
     );
 
     switch (image.position) {
-      case PrettyQrDecorationImagePosition.foreground:
+      case .foreground:
         break; // the QR code is already drawn
-      case PrettyQrDecorationImagePosition.background:
-        decoration.shape.paint(context);
-        return;
-      case PrettyQrDecorationImagePosition.embedded:
+      case .background:
+        _shape.paint(context);
+      case .embedded:
         try {
+          if (!identical(_sourceMatrix, context.matrix)) {
+            _sourceMatrix = context.matrix;
+            _clippedMatrix = null;
+          }
+
           _clippedMatrix ??= _prepareMatrix(
             context,
             clippedPath: imageClipPath.shift(imageScaledRect.topLeft),
           );
-          decoration.shape.paint(context.copyWith(matrix: _clippedMatrix));
+          _shape.paint(context.copyWith(matrix: _clippedMatrix));
         } on Object catch (error, stackTrace) {
-          decoration.shape.paint(context);
+          _shape.paint(context);
           assert(() {
             FlutterError.reportError(
               FlutterErrorDetails(
@@ -143,11 +162,11 @@ class PrettyQrPainter {
 
   @protected
   PrettyQrMatrix _prepareMatrix(
-    final PrettyQrPaintingContext context, {
+    PrettyQrPaintingContext context, {
     required Path clippedPath,
   }) {
     final clipBounds = clippedPath.getBounds();
-    final shapeBounds = decoration.shape.getBounds(context);
+    final shapeBounds = _shape.getBounds(context);
 
     final matrixDimension = context.matrix.dimension;
     final moduleDimension = shapeBounds.longestSide / matrixDimension;
@@ -164,14 +183,12 @@ class PrettyQrPainter {
         continue;
       }
 
-      if (PrettyQrRenderCapabilities.enableClippersForNestedImage) {
-        final intersectedModulePath = Path.combine(
-          PathOperation.intersect,
-          clippedPath,
-          Path()..addRect(module.toRect(moduleDimension, shapeBounds.topLeft)),
-        );
-        if (intersectedModulePath.getBounds().isEmpty) continue;
-      }
+      final intersectedModulePath = Path.combine(
+        PathOperation.intersect,
+        clippedPath,
+        Path()..addRect(module.toRect(moduleDimension, shapeBounds.topLeft)),
+      );
+      if (intersectedModulePath.getBounds().isEmpty) continue;
 
       // ignore: avoid-ignoring-return-values, doesn't matter.
       excludedPoints.add(module.position);
@@ -186,7 +203,9 @@ class PrettyQrPainter {
   /// Discard any resources being held by the object.
   @mustCallSuper
   void dispose() {
+    _sourceMatrix = null;
     _clippedMatrix = null;
+
     _decorationImagePainter?.dispose();
     _decorationImagePainter = null;
   }

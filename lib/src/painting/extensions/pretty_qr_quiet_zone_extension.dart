@@ -10,7 +10,7 @@ extension PrettyQrQuietZoneExtension on PrettyQrQuietZone? {
     if (self is PrettyQrPixelsQuietZone) {
       return self.value.clamp(0, context.boundsDimension / 4);
     } else if (self is PrettyQrModulesQuietZone) {
-      final moduleSize = context.boundsDimension / (context.matrix.dimension);
+      final moduleSize = context.boundsDimension / context.matrix.dimension;
       return (self.value * moduleSize).clamp(0, context.boundsDimension / 4);
     }
     return 0;

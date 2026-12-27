@@ -19,7 +19,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.0.0'
+          flutter-version: '3.41.9'
 
       - name: Setup lcov
         run:  sudo apt-get -y install lcov

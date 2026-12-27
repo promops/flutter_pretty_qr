@@ -53,22 +53,13 @@ abstract class PrettyQrQuietZone {
   /// {@macro pretty_qr_code.painting.PrettyQrQuietZone.standard}
   static const standard = PrettyQrQuietZone.modules(4);
 
-  /// A [PrettyQrQuietZone] with width corresponds to 4 module sizes.
-  ///
-  /// {@macro pretty_qr_code.painting.PrettyQrQuietZone.standard}
-  @Deprecated(
-    'Please use `standard` instead. '
-    'This feature was deprecated after v4.0.0.',
-  )
-  static const standart = standard;
-
   /// Linearly interpolates between two [PrettyQrQuietZone]s.
   ///
   /// {@macro dart.ui.shadow.lerp}
   static PrettyQrQuietZone? lerp(
-    final PrettyQrQuietZone? a,
-    final PrettyQrQuietZone? b,
-    final double t,
+    PrettyQrQuietZone? a,
+    PrettyQrQuietZone? b,
+    double t,
   ) {
     if (identical(a, b)) {
       return a;

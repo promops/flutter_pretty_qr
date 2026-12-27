@@ -7,7 +7,6 @@ import 'package:pretty_qr_code/src/painting/pretty_qr_brush.dart';
 import 'package:pretty_qr_code/src/painting/pretty_qr_shape.dart';
 import 'package:pretty_qr_code/src/painting/pretty_qr_painter.dart';
 import 'package:pretty_qr_code/src/painting/pretty_qr_quiet_zone.dart';
-import 'package:pretty_qr_code/src/painting/shapes/pretty_qr_smooth_symbol.dart';
 import 'package:pretty_qr_code/src/painting/decoration/pretty_qr_decoration_image.dart';
 
 /// {@template pretty_qr_code.painting.PrettyQrDecoration}
@@ -22,7 +21,7 @@ class PrettyQrDecoration with Diagnosticable {
 
   /// The QR modules shape.
   @nonVirtual
-  final PrettyQrShape shape;
+  final PrettyQrShape? shape;
 
   /// {@macro pretty_qr_code.painting.PrettyQrQuietZone}
   ///
@@ -34,23 +33,13 @@ class PrettyQrDecoration with Diagnosticable {
   @nonVirtual
   final PrettyQrDecorationImage? image;
 
-  /// The default QR code shape.
-  ///
-  /// This value is used by default to paint QR codes.
-  @Deprecated(
-    'Please use `PrettyQrTheme.fallback` instead. '
-    'This feature was deprecated after v3.3.0.',
-  )
-  static const kDefaultDecorationShape = PrettyQrSmoothSymbol();
-
   /// Creates a QR image decoration.
   @literal
   const PrettyQrDecoration({
+    this.shape,
     this.image,
     this.quietZone,
     this.background,
-    // ignore: deprecated_member_use_from_same_package, backward compatibility.
-    this.shape = kDefaultDecorationShape,
   });
 
   @override
@@ -63,16 +52,16 @@ class PrettyQrDecoration with Diagnosticable {
   @factory
   @useResult
   PrettyQrDecoration copyWith({
-    final PrettyQrDecorationImage? image,
-    final PrettyQrQuietZone? quietZone,
-    final Color? background,
-    final PrettyQrShape? shape,
+    PrettyQrShape? shape,
+    PrettyQrDecorationImage? image,
+    PrettyQrQuietZone? quietZone,
+    Color? background,
   }) {
     return PrettyQrDecoration(
+      shape: shape ?? this.shape,
       image: image ?? this.image,
       quietZone: quietZone ?? this.quietZone,
       background: background ?? this.background,
-      shape: shape ?? this.shape,
     );
   }
 
@@ -87,9 +76,9 @@ class PrettyQrDecoration with Diagnosticable {
   /// {@macro dart.ui.shadow.lerp}
   @factory
   static PrettyQrDecoration? lerp(
-    final PrettyQrDecoration? a,
-    final PrettyQrDecoration? b,
-    final double t,
+    PrettyQrDecoration? a,
+    PrettyQrDecoration? b,
+    double t,
   ) {
     if (identical(a, b)) {
       return a;
@@ -101,10 +90,10 @@ class PrettyQrDecoration with Diagnosticable {
     }
 
     return PrettyQrDecoration(
+      shape: PrettyQrShape.lerp(a?.shape, b?.shape, t),
       image: PrettyQrDecorationImage.lerp(a?.image, b?.image, t),
       quietZone: PrettyQrQuietZone.lerp(a?.quietZone, b?.quietZone, t),
       background: PrettyQrBrush.lerp(a?.background, b?.background, t),
-      shape: PrettyQrShape.lerp(a?.shape, b?.shape, t)!,
     );
   }
 
@@ -112,10 +101,10 @@ class PrettyQrDecoration with Diagnosticable {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
+      ..add(DiagnosticsProperty('shape', shape, defaultValue: null))
       ..add(DiagnosticsProperty('image', image, defaultValue: null))
       ..add(DiagnosticsProperty('quietZone', quietZone, defaultValue: null))
-      ..add(DiagnosticsProperty('background', background, defaultValue: null))
-      ..add(DiagnosticsProperty('shape', shape));
+      ..add(DiagnosticsProperty('background', background, defaultValue: null));
   }
 
   @override
@@ -130,9 +119,9 @@ class PrettyQrDecoration with Diagnosticable {
     }
 
     return other is PrettyQrDecoration &&
+        other.shape == shape &&
         other.image == image &&
         other.quietZone == quietZone &&
-        other.background == background &&
-        other.shape == shape;
+        other.background == background;
   }
 }

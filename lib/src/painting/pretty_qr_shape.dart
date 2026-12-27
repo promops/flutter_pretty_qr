@@ -1,5 +1,3 @@
-// ignore_for_file: prefer-static-class, delete clampDouble after min flutter version upgrade.
-
 import 'dart:ui';
 
 import 'package:meta/meta.dart';
@@ -29,10 +27,10 @@ abstract class PrettyQrShape {
   @literal
   @experimental
   const factory PrettyQrShape.custom(
-    final PrettyQrShape shape, {
-    final PrettyQrShape? finderPattern,
-    final PrettyQrShape? timingPatterns,
-    final PrettyQrShape? alignmentPatterns,
+    PrettyQrShape shape, {
+    PrettyQrShape? finderPattern,
+    PrettyQrShape? timingPatterns,
+    PrettyQrShape? alignmentPatterns,
   }) = PrettyQrCustomShape;
 
   /// Linearly interpolates from another [PrettyQrShape] (which may be of a
@@ -67,9 +65,9 @@ abstract class PrettyQrShape {
   ///
   /// {@macro dart.ui.shadow.lerp}
   static PrettyQrShape? lerp(
-    final PrettyQrShape? a,
-    final PrettyQrShape? b,
-    final double t,
+    PrettyQrShape? a,
+    PrettyQrShape? b,
+    double t,
   ) {
     if (identical(a, b)) {
       return a;
@@ -124,9 +122,9 @@ class PrettyQrCustomShape extends PrettyQrShape {
     final matrix = PrettyQrMatrix.masked(
       context.matrix,
       excludeComponents: {
-        if (hasFinderPattern) PrettyQrComponentType.finderPattern,
-        if (hasTimingPatterns) PrettyQrComponentType.timingPattern,
-        if (hasAlignmentPatterns) PrettyQrComponentType.alignmentPattern,
+        if (hasFinderPattern) .finderPattern,
+        if (hasTimingPatterns) .timingPattern,
+        if (hasAlignmentPatterns) .alignmentPattern,
       },
     );
     shape.paint(context.copyWith(matrix: matrix));
@@ -138,7 +136,7 @@ class PrettyQrCustomShape extends PrettyQrShape {
             context.matrix,
             excludeComponents: {
               for (final type in PrettyQrComponentType.values)
-                if (type != PrettyQrComponentType.finderPattern) type,
+                if (type != .finderPattern) type,
             },
           ),
         ),
@@ -152,7 +150,7 @@ class PrettyQrCustomShape extends PrettyQrShape {
             context.matrix,
             excludeComponents: {
               for (final type in PrettyQrComponentType.values)
-                if (type != PrettyQrComponentType.timingPattern) type,
+                if (type != .timingPattern) type,
             },
           ),
         ),
@@ -166,7 +164,7 @@ class PrettyQrCustomShape extends PrettyQrShape {
             context.matrix,
             excludeComponents: {
               for (final type in PrettyQrComponentType.values)
-                if (type != PrettyQrComponentType.alignmentPattern) type,
+                if (type != .alignmentPattern) type,
             },
           ),
         ),
@@ -238,14 +236,4 @@ class PrettyQrCustomShape extends PrettyQrShape {
         other.timingPatterns == timingPatterns &&
         other.alignmentPatterns == alignmentPatterns;
   }
-}
-
-/// Same as [num.clamp] but optimized for a non-null [double].
-@internal
-double clampDouble(double x, double min, double max) {
-  assert(min <= max && !max.isNaN && !min.isNaN);
-  if (x < min) return min;
-  if (x > max) return max;
-  if (x.isNaN) return max;
-  return x;
 }

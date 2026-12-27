@@ -19,12 +19,12 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.0.0'
+          flutter-version: '3.41.9'
 
       - name: Install DCM
         uses: CQLabs/setup-dcm@v2
         with:
-          version: '1.30.0'
+          version: '1.40.3'
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Dependencies
@@ -58,7 +58,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.0.0'
+          flutter-version: '3.41.9'
 
       - name: Install Dependencies
         run: |

@@ -5,19 +5,21 @@ version: 1.0.0+1
 publish_to: 'none'
 
 environment:
-  sdk: '>=2.17.0 <4.0.0'
-  flutter: ">=3.0.0 <4.0.0"
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: ">=3.41.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
+  web: ^1.1.0
+  path_provider: ^2.0.15
+
   pretty_qr_code:
     path: ../
-  path_provider: 2.0.15
 
 dev_dependencies:
-  flutter_lints: ^2.0.1
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

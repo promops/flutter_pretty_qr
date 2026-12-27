@@ -53,20 +53,20 @@ class PrettyQrDotsSymbol extends PrettyQrShape {
     final dotPaint = brush.toPaint(
       canvasBounds,
       textDirection: context.textDirection,
-    )..style = PaintingStyle.fill;
-    dotPaint.strokeCap = StrokeCap.round;
+    )..style = .fill;
+    dotPaint.strokeCap = .round;
     dotPaint.strokeWidth = effectiveDotRadius * 2;
 
     final circlePaint = brush.toPaint(
       canvasBounds,
       textDirection: context.textDirection,
-    )..style = PaintingStyle.stroke;
+    )..style = .stroke;
     circlePaint.strokeWidth = moduleDimension / 1.5;
 
     int modulesCount = 0;
     final modulesPoints = Float32List(matrix.length * 2);
 
-    for (final module in context.matrix) {
+    for (final module in matrix) {
       if (!module.isDark) continue;
       if (unifiedFinderPattern && module.isFinderPattern) continue;
       if (unifiedAlignmentPatterns && module.isAlignmentPattern) continue;
@@ -114,10 +114,8 @@ class PrettyQrDotsSymbol extends PrettyQrShape {
     return PrettyQrDotsSymbol(
       color: PrettyQrBrush.lerp(a.color, color, t)!,
       density: lerpDouble(a.density, density, t)!,
-      unifiedFinderPattern:
-          t < 0.5 ? a.unifiedFinderPattern : unifiedFinderPattern,
-      unifiedAlignmentPatterns:
-          t < 0.5 ? a.unifiedAlignmentPatterns : unifiedAlignmentPatterns,
+      unifiedFinderPattern: t < 0.5 ? a.unifiedFinderPattern : unifiedFinderPattern,
+      unifiedAlignmentPatterns: t < 0.5 ? a.unifiedAlignmentPatterns : unifiedAlignmentPatterns,
     );
   }
 
@@ -136,10 +134,8 @@ class PrettyQrDotsSymbol extends PrettyQrShape {
     return PrettyQrDotsSymbol(
       color: PrettyQrBrush.lerp(color, b.color, t)!,
       density: lerpDouble(density, b.density, t)!,
-      unifiedFinderPattern:
-          t < 0.5 ? unifiedFinderPattern : b.unifiedFinderPattern,
-      unifiedAlignmentPatterns:
-          t < 0.5 ? unifiedAlignmentPatterns : b.unifiedAlignmentPatterns,
+      unifiedFinderPattern: t < 0.5 ? unifiedFinderPattern : b.unifiedFinderPattern,
+      unifiedAlignmentPatterns: t < 0.5 ? unifiedAlignmentPatterns : b.unifiedAlignmentPatterns,
     );
   }
 

@@ -43,9 +43,7 @@ class PrettyQrMatrix extends Iterable<PrettyQrModule> {
   }) = _PrettyQrMaskedMatrix;
 
   /// Creates a qr matrix from [QrImage].
-  factory PrettyQrMatrix.fromQrImage(
-    final QrImage qrImage,
-  ) {
+  factory PrettyQrMatrix.fromQrImage(QrImage qrImage) {
     final version = PrettyQrVersion.of(
       qrImage.typeNumber,
     );
@@ -143,23 +141,6 @@ class PrettyQrMatrix extends Iterable<PrettyQrModule> {
     return elementAt(y * dimension + x);
   }
 
-  /// {@macro pretty_qr_code.PrettyQrMatrix.moduleAt}
-  @Deprecated(
-    'Please use `moduleAt` instead. '
-    'This feature was deprecated after v4.0.0.',
-  )
-  PrettyQrModule getModule(int x, int y) {
-    return moduleAt(x, y);
-  }
-
-  /// Set `isDark` equals to `false` fot the module at position [x], [y].
-  @nonVirtual
-  @Deprecated('This feature was deprecated after v4.0.0.')
-  void removeDarkAt(int x, int y) {
-    final module = moduleAt(x, y);
-    modules[y * version.dimension + x] = module.toBlank();
-  }
-
   /// Tests whether [rect] corners is inside of QR code matrix.
   @nonVirtual
   bool containsRectCorners(Rectangle<int> rect) {
@@ -173,7 +154,7 @@ class PrettyQrMatrix extends Iterable<PrettyQrModule> {
   /// Returns the directions to the nearest neighbours of the [point].
   @nonVirtual
   Set<PrettyQrNeighbourDirection> getNeighboursDirections(
-    final Point<int> point,
+    Point<int> point,
   ) {
     return {
       for (final value in PrettyQrNeighbourDirection.values)
@@ -194,8 +175,8 @@ class PrettyQrMatrix extends Iterable<PrettyQrModule> {
     if (other.version != version) return false;
     if (other.modules.length != modules.length) return false;
 
-    for (int index = 0; index < modules.length; ++index) {
-      if (other.modules[index] != modules[index]) return false;
+    for (final (index, module) in modules.indexed) {
+      if (other.modules.elementAtOrNull(index) != module) return false;
     }
 
     return true;

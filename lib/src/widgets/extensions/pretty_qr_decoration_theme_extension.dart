@@ -15,10 +15,10 @@ extension PrettyQrDecorationThemeExtension on PrettyQrDecoration? {
     if (decoration == null) return theme.decoration;
 
     return theme.decoration.copyWith(
+      shape: decoration.shape,
       image: decoration.image,
       quietZone: decoration.quietZone,
       background: decoration.background,
-      shape: decoration.shape,
     );
   }
 }

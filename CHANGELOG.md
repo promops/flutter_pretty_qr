@@ -1,3 +1,13 @@
+## Unreleased
+
+* **BREAKING**: Updated [qr](https://pub.dev/packages/qr) to `4.0.0`.
+* **BREAKING**: `PrettyQrView.data` accepts `errorCorrectLevel` as the `QrErrorCorrectLevel` enum instead of `int`.
+* **BREAKING**: Removed the deprecated `PrettyQrRoundedSymbol`.
+* **BREAKING**: Removed the deprecated `PrettyQr` widget, use `PrettyQrView.data` instead.
+* **BREAKING**: Bumped the minimum supported SDK version to Flutter 3.41/Dart 3.11.
+* **BREAKING**: `PrettyQrDecoration.shape` is now nullable, the shape from `PrettyQrTheme` is used when it is not specified.
+* Added the `minTypeNumber` parameter to `PrettyQrView.data`.
+
 ## 3.6.0
 
 * Add configurable bounds for QR code shapes.

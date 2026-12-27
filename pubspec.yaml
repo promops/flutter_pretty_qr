@@ -11,17 +11,17 @@ topics:
 
 screenshots:
   - description: A smoothed QR code.
-    path: resources/qr-code-blue.png
+    path: resources/pretty-qr-code-thumbnail.webp
 
 environment:
-  sdk: '>=2.17.0 <4.0.0'
-  flutter: ">=3.0.0"
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-  qr: ^3.0.1
+  qr: ^4.0.0
   meta: ^1.7.0
 
 dev_dependencies:
@@ -30,5 +30,5 @@ dev_dependencies:
     sdk: flutter
 
   # lints
-  flutter_lints: ^2.0.1
-  dart_code_metrics_presets: ^2.24.0
+  flutter_lints: ^6.0.0
+  dart_code_metrics_presets: ^2.33.0
